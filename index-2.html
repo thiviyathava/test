@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24 Türchen von Stuttgart nach Tokyo</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8fc;--ink:#1b2340;--mute:#5d6685;--red:#d62839;--pine:#1f7a63;--gold:#f2b84b;--sky:#3b6fd4;
+--display:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;--sans:'DM Sans',system-ui,sans-serif;--jp:'Noto Sans JP','Hiragino Sans',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
+header{max-width:900px;margin:0 auto;padding:48px 22px 18px}
+.dots{display:flex;gap:10px;margin-bottom:22px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--red)}
+.dots i:nth-child(3n+2){background:var(--pine)}.dots i:nth-child(3n){background:var(--gold)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,7vw,4.4rem);line-height:1.02;margin:0 0 16px;letter-spacing:-.02em}
+header p{max-width:54ch;color:var(--mute);font-size:1.08rem;margin:0}
+.route{display:flex;align-items:center;gap:12px;margin-top:26px;max-width:520px;font-weight:700}
+.track{flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px);position:relative;opacity:.5}
+.plane{position:absolute;top:-13px;font-size:1.3rem;transform:translateX(-50%)}
+main{max-width:900px;margin:0 auto;padding:12px 22px 36px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.door{all:unset;cursor:pointer;aspect-ratio:1;border-radius:20px;position:relative;overflow:hidden;color:#fff;font-family:var(--display);font-weight:800;
+ display:flex;align-items:center;justify-content:center;font-size:clamp(1.6rem,4.5vw,2.6rem);transition:transform .2s,box-shadow .2s;background:var(--red)}
+.door:nth-child(4n+2){background:var(--pine)}.door:nth-child(4n+3){background:var(--sky)}.door:nth-child(4n){background:#e09a1b}
+.door:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.door:not(.locked):hover{transform:translateY(-4px) rotate(-1.5deg);box-shadow:0 10px 24px rgba(27,35,64,.18)}
+.door.locked{background:#e3e6f0;color:#8a93b0;cursor:not-allowed}
+.door small{position:absolute;bottom:8px;right:10px;font-size:.9rem;font-family:var(--sans);font-weight:500}
+.door .thumb{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.92}
+.door .thumb+b{position:relative;background:rgba(255,255,255,.92);color:var(--ink);border-radius:50%;width:2.1em;height:2.1em;display:flex;align-items:center;justify-content:center;font-size:.8em}
+.sec{font-family:var(--display);font-weight:600;color:var(--mute);margin:30px 0 12px}
+.bonus{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.bonus .door{grid-column:span 2;aspect-ratio:2/1}
+dialog{border:0;border-radius:24px;padding:0;width:min(560px,94vw);max-height:92vh;background:#fff;color:var(--ink);box-shadow:0 24px 70px rgba(27,35,64,.35);overflow:auto}
+dialog::backdrop{background:rgba(27,35,64,.55)}
+dialog[open]{animation:pop .3s ease-out}
+@keyframes pop{from{transform:scale(.92) translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.art{background:#eceff7;min-height:200px;display:flex;align-items:center;justify-content:center}
+.art img{display:block;width:100%;height:auto;max-height:52vh;object-fit:contain}
+.art a{color:var(--mute);padding:40px;text-align:center}
+.cap{padding:14px 24px 0;font-size:.92rem;color:var(--mute)}
+.cap b{color:var(--ink)}
+.body{padding:6px 24px 26px}
+.body h3{font-family:var(--display);font-size:1.05rem;margin:18px 0 4px;color:var(--red)}
+.body h3.j{color:var(--pine)}
+.body p{margin:0}
+.word{font-family:var(--jp);font-weight:700;font-size:2rem;line-height:1.2;margin-top:6px}
+.word span{font-family:var(--sans);font-weight:500;font-size:.95rem;color:var(--mute);display:block}
+.x{all:unset;cursor:pointer;position:sticky;top:10px;float:right;margin:10px 10px -50px 0;z-index:2;width:38px;height:38px;border-radius:50%;background:#fff;text-align:center;font-size:1.4rem;line-height:36px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.x:focus-visible{outline:3px solid var(--ink)}
+footer{text-align:center;color:var(--mute);font-size:.9rem;padding:0 20px 50px}
+@media(max-width:620px){.grid{grid-template-columns:repeat(4,1fr);gap:9px}.bonus{grid-template-columns:repeat(4,1fr)}.bonus .door{grid-column:span 4}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <h1>24 Türchen von Stuttgart nach Tokyo</h1>
+  <p>Hinter jedem Türchen wartet ein Gemälde, ein Fun Fact über uns, ein Tipp für Japan und ein Wort auf Japanisch. Ein Türchen pro Tag.</p>
+  <div class="route"><span>STR</span><div class="track"><span class="plane" id="plane" style="left:0">✈️</span></div><span>TYO</span></div>
+</header>
+<main>
+  <div class="grid" id="grid"></div>
+  <p class="sec">Bonus für den letzten Tag des Jahres</p>
+  <div class="bonus" id="bonus"></div>
+</main>
+<footer id="foot"></footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <button class="x" id="x" aria-label="Schließen">×</button>
+  <div class="art" id="art"></div>
+  <div class="cap" id="cap"></div>
+  <div class="body">
+    <h3 id="dt">Fun Fact</h3><p id="f"></p>
+    <h3 class="j">Tipp für Japan</h3><p id="j"></p>
+    <h3 class="j">Wort des Tages</h3><div class="word" id="w"></div>
+  </div>
+</dialog>
+
+<script>
+/* ====== HIER ANPASSEN ====== */
+const YEAR = 2026;
+const MET = new Date(2024, 0, 28);      // Kennenlernen 28.01.2024
+const TOGETHER = new Date(2024, 3, 21); // zusammen seit 21.04.2024
+const NAME = "Schatz";
+/* ============================ */
+const dTog = Math.floor((Date.now() - TOGETHER) / 864e5);
+
+/* a=Künstler, t=Titel, y=Jahr, q=Suchbegriff für das Bild (Wikipedia), img=optional eigene Bilddatei, p=Satz zum Bild, f=Fun Fact, j=Japan-Tipp, w=[Japanisch, Umschrift, Deutsch] */
+const D = {
+1:{a:"Gustave Caillebotte",t:"Die Parkettschleifer",y:1875,q:"Caillebotte The Floor Scrapers",p:"Männer bei der Arbeit, so ehrlich gemalt, dass der Salon das Bild erst ablehnte.",f:"Wir haben uns am 28.01.2024 kennengelernt und sind am 21.04.2024 zusammengekommen. Dazwischen liegen genau 84 Tage, also 12 Wochen. Beide Tage waren Sonntage.",j:"Alles beginnt mit dem Visum-Check: Für kurze Aufenthalte brauchen Deutsche meist keins, aber der Reisepass muss gültig sein. Einreise und Zoll kannst du vorab bei „Visit Japan Web“ anlegen.",w:["初めまして","Hajimemashite","Freut mich, dich kennenzulernen"]},
+2:{a:"Berthe Morisot",t:"Die Wiege",y:1872,q:"Berthe Morisot The Cradle",p:"Ein stiller Moment, wie ihn nur Morisot malen konnte. Sie stellte als eine der wenigen Frauen bei den Impressionisten aus.",f:"Zwischen Stuttgart und Frankfurt liegen etwa 150 km Luftlinie und mit dem ICE gut eine Stunde. Zwischen Frankfurt und Tokyo sind es rund 9.300 km, also etwa das 60-Fache.",j:"Fotografiere Pass, Flugdaten und Buchungen und schick sie dir selbst per Mail. Das hilft, falls etwas verloren geht.",w:["すみません","Sumimasen","Entschuldigung / Hallo (um jemanden anzusprechen)"]},
+3:{a:"Max Liebermann",t:"Terrasse im Restaurant Jacob in Nienstedten",y:1902,q:"Max Liebermann Terrasse im Restaurant Jacob in Nienstedten",p:"Deutscher Impressionismus: Kaffee, Sonne und Menschen im Grünen. Ich habe es für dich ausgesucht, weil ich mir uns dort vorstelle.",f:"Am 28.01.2024 war Vollmond erst seit drei Tagen vorbei (25.01.). Am 21.04. war er fast wieder da, am 24.04. war Vollmond.",j:"Japan ist moderner, als man denkt, aber Bargeld ist oft wichtig, besonders in kleinen Cafés und Schreinen. Geldautomaten in 7-Eleven-Filialen und bei der Post akzeptieren meist ausländische Karten.",w:["現金","Genkin","Bargeld"]},
+4:{a:"Alfred Sisley",t:"Schnee in Louveciennes",y:1878,q:"Sisley Snow at Louveciennes",p:"Der Winter, so leise gemalt, dass man fast hört, wie der Schnee knirscht.",f:"Am 28.01.2024 gewann Jannik Sinner die Australian Open, seinen ersten Grand-Slam-Titel. Ein guter Tag für Neuanfänge.",j:"In Japan gibt es 100 Volt und flache Stecker mit zwei Stiften. Deutsche Stecker passen nicht, du brauchst einen Adapter. Die meisten Handy- und Laptopnetzteile vertragen die Spannung.",w:["大丈夫です","Daijōbu desu","Alles gut / Nein, danke"]},
+5:{a:"Childe Hassam",t:"Winter am Union Square",y:1894,q:"Childe Hassam Winter in Union Square",p:"Ein amerikanischer Impressionist, der Städte bei Schnee und Licht liebte. Ich finde, es sieht aus wie ein Dezemberabend in Frankfurt.",f:"Am 28.01.1958, also genau 66 Jahre vor unserem Kennenlernen, wurde der Lego-Stein patentiert. Perfekt für eine Porsche-Ingenieurin, die gern Dinge zusammensetzt.",j:"Eine eSIM für Japan ist oft günstiger als Roaming und lässt sich schon zu Hause einrichten. Google Maps zeigt Bahnverbindungen und Gleise dort sehr zuverlässig.",w:["Wi-Fi はありますか？","Wi-Fi wa arimasu ka?","Gibt es hier WLAN?"]},
+6:{a:"Frédéric Bazille",t:"Das Atelier in der Rue de la Condamine",y:1870,q:"Bazille The Artist's Studio, Rue de la Condamine",p:"Freunde im Atelier, und mittendrin Monet und Renoir. Dieses Bild zeigt, wie viel Spaß gemeinsames Malen macht.",f:"Studien zur „Selbsterweiterung“ (Arthur Aron) zeigen: Paare, die gemeinsam etwas Neues ausprobieren, sind zufriedener. Unser erstes Date mit Malen war also wissenschaftlich fundiert.",j:"Trinkgeld ist in Japan nicht üblich. Ein freundliches Danke reicht. Es gilt außerdem als unhöflich, im Gehen zu essen oder zu trinken, also trink deinen Kaffee am Automaten oder im Laden.",w:["ありがとうございます","Arigatō gozaimasu","Vielen Dank"]},
+7:{a:"Eugène Boudin",t:"Der Strand von Trouville",y:1863,q:"Eugène Boudin Beach at Trouville",p:"Boudin war Monets Lehrer und brachte ihm bei, draußen zu malen. Ohne ihn gäbe es den Impressionismus vielleicht nicht.",f:"Das Frankfurter Bankenviertel hat zwei Türme, die „Soll und Haben“ heißen. Dein Arbeitgeber sitzt also buchstäblich zwischen Soll und Haben.",j:"Die Konbini (7-Eleven, Lawson, FamilyMart) verkaufen guten Kaffee aus dem Automaten, meist für rund 100 bis 200 Yen. Perfekt für unterwegs, aber trink ihn vor dem Laden.",w:["おいしい","Oishii","Lecker"]},
+8:{a:"Eva Gonzalès",t:"Eine Loge im Théâtre des Italiens",y:1874,q:"Eva Gonzalès A Box at the Théâtre des Italiens",p:"Eine selbstbewusste junge Frau im Rampenlicht, gemalt von Manets einziger offizieller Schülerin.",f:"Porsche wurde 1931 in Stuttgart als Konstruktionsbüro gegründet, der erste Porsche (356) entstand 1948. Das Wappen vereint das Stuttgarter Rössle mit dem Wappen von Württemberg.",j:"Viele Museen verlangen Tickets mit Zeitfenster, die du online vorab buchst. Spontan kann es an beliebten Tagen voll sein.",w:["きれい","Kirei","Schön / hübsch"]},
+9:{a:"Pierre-Auguste Renoir",t:"La Grenouillère",y:1869,q:"La Grenouillère Renoir 1869",p:"Renoir und Monet saßen hier nebeneinander und malten dasselbe Ufer. So, wie wir beim ersten Date nebeneinander saßen.",f:"Beim ersten Date haben wir gemalt, und das hat Tradition: 1869 malten Monet und Renoir am selben Ufer die gleiche Szene. Daraus entstand der Impressionismus.",j:"Eine Suica- oder PASMO-Karte funktioniert in Tokyos Bahnen und in Konbini. Mit dem iPhone kannst du sie direkt in der Wallet-App einrichten.",w:["駅はどこですか？","Eki wa doko desu ka?","Wo ist der Bahnhof?"]},
+10:{a:"Lovis Corinth",t:"Walchensee",y:1920,q:"Lovis Corinth Walchensee",p:"Ein deutscher Maler, der mit kräftigen Farben fast schon expressionistisch wurde. Seine Alpenseen sind meine Lieblinge.",f:"Am 21.04. steht die Sonne im Sternzeichen Stier. Im Dezember sieht man das Sternbild abends hoch am Himmel, mit den Plejaden, die auf Japanisch „Subaru“ heißen. Ja, wie das Auto.",j:"Ende Dezember bis etwa 3. Januar haben viele Museen, Restaurants und Läden geschlossen, denn dann ist in Japan Neujahr. Prüf deine Ziele deshalb vorher auf der offiziellen Website.",w:["お会計お願いします","Okaikei onegaishimasu","Die Rechnung, bitte"]},
+11:{a:"Gustave Caillebotte",t:"Dächer im Schnee",y:1878,q:"Caillebotte Rooftops in the Snow",p:"Paris von oben im Winter. Ruhig, klar, ein bisschen einsam, aber warm, weil man weiß, dass jemand wartet.",f:`Wenn wir seit unserem Zusammenkommen jeden Tag facetimen, sind das schon etwa ${dTog.toLocaleString("de-DE")} Gespräche. Ich zähle sie nicht, ich genieße sie.`,j:"Mülleimer sind in Japan selten. Nimm deinen Müll einfach mit, bis du einen findest oder wieder im Hotel bist.",w:["これをください","Kore o kudasai","Dieses hier, bitte"]},
+12:{a:"Mary Cassatt",t:"Das Bad des Kindes",y:1893,q:"Mary Cassatt The Child's Bath",p:"Cassatt war von japanischen Farbholzschnitten begeistert. Das sieht man an den flachen Farben und klaren Linien.",f:"Eine Studie von 2015 (Dargie et al.) fand keinen Unterschied in der Beziehungsqualität zwischen Fern- und Nahbeziehungen. Wir sind also statistisch gesehen gut aufgestellt.",j:"Bahnhöfe haben Schließfächer, falls du Gepäck loswerden willst. Größeres Gepäck lässt sich per „Takkyūbin“ von Hotel zu Hotel schicken.",w:["愛してる","Aishiteru","Ich liebe dich"]},
+13:{a:"Joaquín Sorolla",t:"Spaziergang am Meer",y:1909,q:"Joaquín Sorolla Strolling along the Seashore",p:"Ein spanischer Maler des Lichts. Ich sehe darin die Leichtigkeit, die du mir gibst.",f:"Im Dezember liegen 8 Stunden Zeitunterschied zwischen uns. Wenn es bei dir 20 Uhr ist, ist es bei mir 12 Uhr mittags.",j:"In Bahnen und Bussen wird nicht telefoniert und eher leise gesprochen. Stell dein Handy auf lautlos.",w:["おはよう","Ohayō","Guten Morgen"]},
+14:{a:"Berthe Morisot",t:"Ein Sommertag",y:1879,q:"Berthe Morisot Summer's Day",p:"Zwei Frauen auf einem Boot im Bois de Boulogne. Man hört das Wasser fast plätschern.",f:"Wenn du in Japan aufwachst, geht bei mir gerade der Tag zu Ende. Dein Morgenkaffee ist mein Gute-Nacht-Gespräch.",j:"Fast jedes Taxi hat eine automatische Hintertür. Du musst sie nicht selbst öffnen oder schließen.",w:["おやすみ","Oyasumi","Gute Nacht"]},
+15:{a:"Claude Monet",t:"Die Elster",y:1869,q:"Monet The Magpie 1869",p:"Eine winzige Elster auf einem Zaun, mitten im Schnee. Monet hat diesen Winter wirklich geliebt.",f:"Der Salon lehnte „Die Elster“ 1869 ab, heute hängt sie im Musée d’Orsay. Manchmal dauert es, bis die Welt etwas Schönes erkennt.",j:"Frag in Cafés nach „Hot“ (ホット) oder „Iced“ (アイス). Im Winter ist Heißkaffee die Standardwahl.",w:["乾杯","Kanpai","Prost"]},
+16:{a:"Paul Signac",t:"Porträt von Félix Fénéon",y:1890,q:"Paul Signac Portrait of Félix Fénéon",p:"Ein Bild mit einem Hintergrund, der wie ein japanisches Muster aussieht. Es zeigt, wie sehr Japan die Kunst in Europa beeinflusst hat.",f:"Japanische Legenden erzählen vom „roten Faden des Schicksals“, der zwei Menschen verbindet. Ich habe das Ende bei dir gefunden.",j:"Morgen fliegst du. Schlaf heute Nacht gut, trink viel Wasser im Flugzeug und stell deine Uhr nach dem Start auf Tokyo-Zeit.",w:["赤い糸","Akai ito","Der rote Faden des Schicksals"]},
+17:{a:"Vincent van Gogh",t:"Brücke im Regen (nach Hiroshige)",y:1887,q:"Van Gogh Bridge in the Rain after Hiroshige",p:"Van Gogh war nie in Japan, aber er kopierte Hiroshige. Du bist jetzt dort, wo dieses Bild herkommt.",f:"Willkommen im Land der Inspiration. Wir sind 8 Stunden und 9.300 km auseinander, aber du bist mir näher als jeder Zeitunterschied.",j:"Gegen Jetlag helfen Tageslicht, ein Spaziergang und früh ins Bett. Wenn du erst gegen 21 Uhr müde wirst, hast du es schon fast geschafft.",w:["ただいま","Tadaima","Ich bin da / Ich bin zurück"]},
+18:{a:"Kuroda Seiki",t:"Am See",y:1897,q:"Kuroda Seiki Lakeside 1897",p:"Kuroda brachte den Impressionismus nach Japan. Er studierte in Paris eigentlich Jura und wurde dann doch Maler.",f:"Er ging 1884 nach Paris, um Jura zu studieren, wechselte aber zur Malerei. Manchmal ist der Umweg der richtige Weg.",j:"Das Nationalmuseum für Westliche Kunst in Ueno hat eine große Sammlung europäischer Kunst, darunter Monet, und das Gebäude stammt von Le Corbusier (UNESCO-Welterbe).",w:["頑張って","Ganbatte","Du schaffst das!"]},
+19:{a:"Claude Monet",t:"La Japonaise",y:1876,q:"Monet La Japonaise Camille Monet in Japanese Costume",p:"Monets Frau Camille im Kimono vor Fächern. Eine Hommage an die Faszination Europas für Japan.",f:"Das Bild ist ein Liebesbrief an Japan, gemalt von einem Mann, der nie dort war. Du schreibst jetzt sein Gegenstück: von dort aus.",j:"teamLab Borderless in Azabudai Hills ist ein Museum aus Licht und Bewegung. Tickets bucht man vorab online, bequeme Schuhe sind Pflicht.",w:["すごい","Sugoi","Wow / Unglaublich"]},
+20:{a:"Camille Pissarro",t:"Raureif",y:1873,q:"Camille Pissarro Hoar Frost",p:"Der Maler der einfachen Dinge, gemalt in kalter Morgenluft.",f:"Die erste Dose Kaffee kam 1969 aus Japan (UCC). Heute gibt es an fast jeder Ecke Automaten, die Kaffee in Dosen verkaufen.",j:"Kissaten sind traditionelle japanische Kaffeehäuser, oft mit Siphon-Kaffee und dunklem Holz. In manchen alten Kissaten darf noch geraucht werden, frag also ggf. nach einem Nichtraucherplatz.",w:["コーヒー","Kōhī","Kaffee"]},
+21:{a:"Claude Monet",t:"Seerosen",y:1916,q:"Monet Water Lilies 1916",p:"Monets späte Seerosen sind fast schon abstrakt. In Japan hängen sie sogar unter der Erde.",f:"Fünf Seerosenbilder von Monet hängen im Chichu Art Museum auf Naoshima, in einem Raum, der nur vom Tageslicht beleuchtet wird.",j:"Naoshima erreichst du per Fähre ab Okayama oder Takamatsu. Das Chichu Art Museum ist montags geschlossen und braucht eine Reservierung. Plane einen ganzen Tag ein.",w:["海","Umi","Meer"]},
+22:{a:"Armand Guillaumin",t:"Sonnenuntergang in Ivry",y:1873,q:"Armand Guillaumin Sunset at Ivry",p:"Ein Impressionist, der oft unterschätzt wird. Dabei sind seine Farben mutiger als bei den meisten.",f:"Guillaumin gewann 1891 in der Lotterie 100.000 Francs und konnte endlich nur noch malen. Ich wünsche dir auch mal so einen Glücksmoment.",j:"Im Viertel Jimbocho gibt es Dutzende Antiquariate, viele auf Kunst und Holzschnitte spezialisiert. Geh ohne Plan hinein und lass dich überraschen.",w:["本","Hon","Buch"]},
+23:{a:"Pierre-Auguste Renoir",t:"Die Regenschirme",y:1886,q:"Renoir The Umbrellas",p:"Ein Bild, das sich über Jahre verändert hat: Die Mode der Kleider zeigt zwei verschiedene Jahre.",f:"Renoir malte dieses Bild über etwa fünf Jahre. Wenn du genau hinsiehst, erkennst du zwei verschiedene Mode-Epochen darin.",j:"Im Winter regnet es in Tokyo seltener, aber falls doch: Konbini verkaufen Einwegschirme für ein paar Hundert Yen.",w:["雨","Ame","Regen"]},
+24:{a:"Camille Pissarro",t:"Boulevard Montmartre bei Nacht",y:1897,q:"Pissarro Boulevard Montmartre at Night",p:"Eine Stadt im Lichterglanz, passend zu Heiligabend.",f:`Heute ist (je nach Zeitzone) Vollmond. Du und ich sehen denselben Mond, nur 8 Stunden zeitversetzt. Ich liebe dich, ${NAME}.`,j:"In Japan ist Heiligabend ein Date-Abend. Viele essen Kentucky Fried Chicken, oft vorbestellt. Reserviere früh!",w:["メリークリスマス","Merī Kurisumasu","Frohe Weihnachten"]},
+31:{a:"Claude Monet",t:"Impression, Sonnenaufgang",y:1872,q:"Impression, Sunrise Monet",p:"Dieses Bild gab dem Impressionismus seinen Namen. Passend, denn Japan feiert gleich den ersten Sonnenaufgang des Jahres.",f:"Am 1. Januar schauen viele Japaner den ersten Sonnenaufgang (Hatsuhinode) an. Ich wünsche uns ein Jahr voller guter Morgen, egal ob wir zusammen sind oder per FaceTime.",j:"Zu Silvester läuten Tempel 108-mal die Glocke. Am 1. Januar besucht man einen Schrein (Hatsumode), dort kann es sehr voll sein.",w:["あけましておめでとうございます","Akemashite omedetō gozaimasu","Frohes neues Jahr"]}
+};
+
+const dbg = new URLSearchParams(location.search).get("open") === "all";
+const now = new Date();
+let opened = [];
+try { opened = JSON.parse(localStorage.getItem("adv2-open") || "[]"); } catch (e) {}
+const isOpen = d => dbg || now >= new Date(YEAR, 11, d);
+const cache = {};
+
+async function getArt(d) {
+  const c = D[d];
+  if (c.img) return {src: c.img, link: c.img};
+  if (cache[d]) return cache[d];
+  try {
+    const u = "https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=0&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=1100&gsrsearch=" + encodeURIComponent(c.q);
+    const r = await (await fetch(u)).json();
+    const p = Object.values(r.query.pages)[0];
+    cache[d] = {src: p.thumbnail.source, link: "https://en.wikipedia.org/wiki/" + encodeURIComponent(p.title.replace(/ /g, "_"))};
+  } catch (e) {
+    cache[d] = {src: null, link: "https://commons.wikimedia.org/w/index.php?search=" + encodeURIComponent(c.a + " " + c.t)};
+  }
+  return cache[d];
+}
+
+function makeDoor(d, parent) {
+  const b = document.createElement("button"), ok = isOpen(d);
+  b.className = "door" + (ok ? "" : " locked");
+  b.setAttribute("aria-label", ok ? `Türchen ${d} öffnen` : `Türchen ${d}, ab dem ${d}. Dezember`);
+  b.innerHTML = ok ? `<b>${d}</b>` : `<b>${d}</b><small>🔒</small>`;
+  if (ok && opened.includes(d)) getArt(d).then(a => { if (a.src) b.insertAdjacentHTML("afterbegin", `<span class="thumb" style="background-image:url('${a.src}')"></span>`); });
+  b.onclick = () => ok ? show(d, b) : b.animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}], {duration:260});
+  parent.appendChild(b);
+}
+for (let d = 1; d <= 24; d++) makeDoor(d, document.getElementById("grid"));
+makeDoor(31, document.getElementById("bonus"));
+
+const dlg = document.getElementById("dlg"), $ = id => document.getElementById(id);
+async function show(d, btn) {
+  const c = D[d];
+  $("art").innerHTML = "<span style='color:#5d6685'>Das Bild wird geladen …</span>";
+  $("cap").innerHTML = `Türchen ${d}: <b>${c.a}</b>, „${c.t}“, ${c.y}<br>${c.p}`;
+  $("f").textContent = c.f; $("j").textContent = c.j;
+  $("w").innerHTML = `${c.w[0]}<span>${c.w[1]} · ${c.w[2]}</span>`;
+  dlg.showModal(); dlg.scrollTop = 0;
+  if (!opened.includes(d)) { opened.push(d); try { localStorage.setItem("adv2-open", JSON.stringify(opened)); } catch (e) {} }
+  const a = await getArt(d);
+  $("art").innerHTML = a.src
+    ? `<img src="${a.src}" alt="${c.t} von ${c.a}">`
+    : `<a href="${a.link}" target="_blank" rel="noopener">Bild konnte nicht geladen werden. Hier findest du es.</a>`;
+  if (a.src && !btn.querySelector(".thumb")) btn.insertAdjacentHTML("afterbegin", `<span class="thumb" style="background-image:url('${a.src}')"></span>`);
+}
+$("x").onclick = () => dlg.close();
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+const dec = now.getFullYear() === YEAR && now.getMonth() === 11 ? now.getDate() : (now.getFullYear() > YEAR ? 31 : 0);
+$("plane").style.left = Math.min(100, dec / 17 * 100) + "%";
+$("foot").textContent = dbg ? "Testmodus: alle Türchen offen." : "Gesperrte Türchen öffnen sich am jeweiligen Datum.";
+</script>
+</body>
+</html>
