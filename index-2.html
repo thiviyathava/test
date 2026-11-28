@@ -2,178 +2,968 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>24 Türchen von Stuttgart nach Tokyo</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24 Türchen von Stuttgart nach Tokyo — Kunst &amp; Reise</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏛️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Tamil:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        sage: '#2E5A4C',
+        sageDark: '#1E3F35',
+        terracotta: '#B5473A',
+        ruby: '#8B2635',
+        sapphire: '#233D63',
+        plum: '#5B2C4A',
+        gold: '#D4A84F',
+        goldLight: '#F3DFB1',
+        ink: '#1E1C1A',
+        mute: '#5D564F'
+      },
+      fontFamily: {
+        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        jp: ['"Noto Sans JP"', 'sans-serif'],
+        tamil: ['"Noto Sans Tamil"', 'sans-serif']
+      },
+      boxShadow: {
+        editorial: '0 10px 30px -10px rgba(35, 32, 30, 0.08), 0 4px 12px -4px rgba(35, 32, 30, 0.04)',
+        editorialHover: '0 20px 40px -12px rgba(35, 32, 30, 0.14), 0 8px 18px -6px rgba(196, 154, 69, 0.18)',
+        catalog: '0 32px 70px -12px rgba(24, 21, 18, 0.35)'
+      }
+    }
+  }
+}
+</script>
 <style>
-:root{--bg:#f7f8fc;--ink:#1b2340;--mute:#5d6685;--red:#d62839;--pine:#1f7a63;--gold:#f2b84b;--sky:#3b6fd4;
---display:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;--sans:'DM Sans',system-ui,sans-serif;--jp:'Noto Sans JP','Hiragino Sans',sans-serif}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
-header{max-width:900px;margin:0 auto;padding:48px 22px 18px}
-.dots{display:flex;gap:10px;margin-bottom:22px}
-.dots i{width:14px;height:14px;border-radius:50%;background:var(--red)}
-.dots i:nth-child(3n+2){background:var(--pine)}.dots i:nth-child(3n){background:var(--gold)}
-h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,7vw,4.4rem);line-height:1.02;margin:0 0 16px;letter-spacing:-.02em}
-header p{max-width:54ch;color:var(--mute);font-size:1.08rem;margin:0}
-.route{display:flex;align-items:center;gap:12px;margin-top:26px;max-width:520px;font-weight:700}
-.track{flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px);position:relative;opacity:.5}
-.plane{position:absolute;top:-13px;font-size:1.3rem;transform:translateX(-50%)}
-main{max-width:900px;margin:0 auto;padding:12px 22px 36px}
-.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.door{all:unset;cursor:pointer;aspect-ratio:1;border-radius:20px;position:relative;overflow:hidden;color:#fff;font-family:var(--display);font-weight:800;
- display:flex;align-items:center;justify-content:center;font-size:clamp(1.6rem,4.5vw,2.6rem);transition:transform .2s,box-shadow .2s;background:var(--red)}
-.door:nth-child(4n+2){background:var(--pine)}.door:nth-child(4n+3){background:var(--sky)}.door:nth-child(4n){background:#e09a1b}
-.door:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.door:not(.locked):hover{transform:translateY(-4px) rotate(-1.5deg);box-shadow:0 10px 24px rgba(27,35,64,.18)}
-.door.locked{background:#e3e6f0;color:#8a93b0;cursor:not-allowed}
-.door small{position:absolute;bottom:8px;right:10px;font-size:.9rem;font-family:var(--sans);font-weight:500}
-.door .thumb{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.92}
-.door .thumb+b{position:relative;background:rgba(255,255,255,.92);color:var(--ink);border-radius:50%;width:2.1em;height:2.1em;display:flex;align-items:center;justify-content:center;font-size:.8em}
-.sec{font-family:var(--display);font-weight:600;color:var(--mute);margin:30px 0 12px}
-.bonus{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.bonus .door{grid-column:span 2;aspect-ratio:2/1}
-dialog{border:0;border-radius:24px;padding:0;width:min(560px,94vw);max-height:92vh;background:#fff;color:var(--ink);box-shadow:0 24px 70px rgba(27,35,64,.35);overflow:auto}
-dialog::backdrop{background:rgba(27,35,64,.55)}
-dialog[open]{animation:pop .3s ease-out}
-@keyframes pop{from{transform:scale(.92) translateY(14px);opacity:0}to{transform:none;opacity:1}}
-.art{background:#eceff7;min-height:200px;display:flex;align-items:center;justify-content:center}
-.art img{display:block;width:100%;height:auto;max-height:52vh;object-fit:contain}
-.art a{color:var(--mute);padding:40px;text-align:center}
-.cap{padding:14px 24px 0;font-size:.92rem;color:var(--mute)}
-.cap b{color:var(--ink)}
-.body{padding:6px 24px 26px}
-.body h3{font-family:var(--display);font-size:1.05rem;margin:18px 0 4px;color:var(--red)}
-.body h3.j{color:var(--pine)}
-.body p{margin:0}
-.word{font-family:var(--jp);font-weight:700;font-size:2rem;line-height:1.2;margin-top:6px}
-.word span{font-family:var(--sans);font-weight:500;font-size:.95rem;color:var(--mute);display:block}
-.x{all:unset;cursor:pointer;position:sticky;top:10px;float:right;margin:10px 10px -50px 0;z-index:2;width:38px;height:38px;border-radius:50%;background:#fff;text-align:center;font-size:1.4rem;line-height:36px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.x:focus-visible{outline:3px solid var(--ink)}
-footer{text-align:center;color:var(--mute);font-size:.9rem;padding:0 20px 50px}
-@media(max-width:620px){.grid{grid-template-columns:repeat(4,1fr);gap:9px}.bonus{grid-template-columns:repeat(4,1fr)}.bonus .door{grid-column:span 4}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Subtile Papiertextur und feine Editorial-Details */
+body {
+  background-color: #F4EFE6;
+  background-image:
+    linear-gradient(180deg, #1B2C48 0%, #2B4263 14%, #4B5B78 27%, #A88B8C 40%, #E7D5C0 55%, #F4EFE6 75%),
+    radial-gradient(at 15% 10%, rgba(212, 168, 79, 0.22) 0px, transparent 55%),
+    radial-gradient(at 85% 25%, rgba(46, 90, 76, 0.16) 0px, transparent 55%);
+  background-attachment: fixed;
+  color: #1E1C1A;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Edle Juwelentöne für ungeöffnete Karten */
+.jewel-pine {
+  background: linear-gradient(145deg, #1F473B 0%, #2F6454 55%, #18362D 100%);
+}
+.jewel-ruby {
+  background: linear-gradient(145deg, #7A202E 0%, #9E2E3F 55%, #5C1621 100%);
+}
+.jewel-sapphire {
+  background: linear-gradient(145deg, #1D3557 0%, #2C4E7E 55%, #142640 100%);
+}
+.jewel-terracotta {
+  background: linear-gradient(145deg, #9C3D2E 0%, #BD5342 55%, #782C20 100%);
+}
+.jewel-plum {
+  background: linear-gradient(145deg, #4E2440 0%, #6E365B 55%, #38182E 100%);
+}
+
+/* Pinterest-Masonry-Grid mit variierenden Seitenverhältnissen */
+.masonry-grid {
+  column-count: 4;
+  column-gap: 1.35rem;
+}
+@media (max-width: 1024px) {
+  .masonry-grid { column-count: 3; }
+}
+@media (max-width: 680px) {
+  .masonry-grid { column-count: 2; column-gap: 0.95rem; }
+}
+
+.pin-item {
+  break-inside: avoid;
+  margin-bottom: 1.35rem;
+}
+@media (max-width: 680px) {
+  .pin-item { margin-bottom: 0.95rem; }
+}
+
+/* Feine goldene Haarnadellinie */
+.gold-hairline {
+  background: linear-gradient(90deg, transparent, #D4A84F, transparent);
+  height: 1px;
+}
+
+/* Dialog / Museumskatalog Animation */
+dialog {
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: 960px;
+  width: 94vw;
+  max-height: 92vh;
+  overflow: visible;
+}
+dialog::backdrop {
+  background: rgba(18, 26, 40, 0.72);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+dialog[open] .catalog-card {
+  animation: catalogReveal 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes catalogReveal {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Weißer Schnee, der sichtbar über den gesamten Screen fliegt */
+#snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+/* Custom Scrollbar im Katalog-Modal */
+.catalog-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.catalog-scroll::-webkit-scrollbar-track {
+  background: #FAF6F0;
+}
+.catalog-scroll::-webkit-scrollbar-thumb {
+  background: #D6C9B4;
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  #snow { display: none; }
+}
 </style>
 </head>
-<body>
-<header>
-  <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <h1>24 Türchen von Stuttgart nach Tokyo</h1>
-  <p>Hinter jedem Türchen wartet ein Gemälde, ein Fun Fact über uns, ein Tipp für Japan und ein Wort auf Japanisch. Ein Türchen pro Tag.</p>
-  <div class="route"><span>STR</span><div class="track"><span class="plane" id="plane" style="left:0">✈️</span></div><span>TYO</span></div>
-</header>
-<main>
-  <div class="grid" id="grid"></div>
-  <p class="sec">Bonus für den letzten Tag des Jahres</p>
-  <div class="bonus" id="bonus"></div>
-</main>
-<footer id="foot"></footer>
+<body class="min-h-screen flex flex-col selection:bg-gold/30 selection:text-ink">
 
-<dialog id="dlg" aria-labelledby="dt">
-  <button class="x" id="x" aria-label="Schließen">×</button>
-  <div class="art" id="art"></div>
-  <div class="cap" id="cap"></div>
-  <div class="body">
-    <h3 id="dt">Fun Fact</h3><p id="f"></p>
-    <h3 class="j">Tipp für Japan</h3><p id="j"></p>
-    <h3 class="j">Wort des Tages</h3><div class="word" id="w"></div>
+<!-- Subtile Papierkörnung & weißer Schneefall -->
+<div class="paper-grain" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- Oberer Editorial-Header -->
+<header class="relative z-20 max-w-6xl mx-auto w-full px-5 sm:px-8 pt-10 sm:pt-14 pb-8 text-center">
+  <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-sapphire/85 backdrop-blur-md border border-gold/50 shadow-md mb-5">
+    <span class="w-1.5 h-1.5 rounded-full bg-goldLight"></span>
+    <span class="text-[11px] uppercase tracking-[0.22em] font-semibold text-goldLight">Edition Dezember &amp; Silvester · 2026</span>
+    <span class="w-1.5 h-1.5 rounded-full bg-goldLight"></span>
+  </div>
+
+  <h1 class="font-serif font-semibold text-4xl sm:text-6xl lg:text-[4.25rem] leading-[1.06] tracking-tight text-ivory drop-shadow-[0_2px_14px_rgba(18,28,46,0.45)] max-w-3xl mx-auto">
+    24 Türchen von <span class="italic font-normal text-goldLight">Stuttgart</span> nach <span class="italic font-normal text-goldLight">Tokyo</span>
+  </h1>
+
+  <p class="mt-4 sm:mt-5 max-w-2xl mx-auto text-sm sm:text-base text-ivory/90 drop-shadow-[0_1px_6px_rgba(18,28,46,0.35)] leading-relaxed">
+    Ein kuratiertes Kunst- und Reisejournal für jeden Dezembertag: Hinter jedem Türchen verbergen sich ein Meisterwerk der Malerei, faszinierende Erkenntnisse aus Kunstgeschichte und Restaurierungsforschung, praktische Tipps für Japan sowie ein Wort auf Japanisch und Tamil.
+  </p>
+
+  <!-- Minimalistische Flugroute STR -> TYO -->
+  <div class="mt-8 max-w-md mx-auto bg-gradient-to-r from-sapphire/95 via-sageDark/95 to-ruby/95 backdrop-blur-md border border-gold/50 rounded-2xl px-5 py-4 shadow-editorial">
+    <div class="flex items-center justify-between text-xs font-semibold tracking-[0.18em] uppercase text-ivory mb-2.5">
+      <span class="flex items-center gap-1.5"><span class="text-goldLight">●</span> STR <span class="font-normal text-ivory/75 hidden sm:inline">Stuttgart</span></span>
+      <span class="text-[10px] tracking-[0.15em] text-goldLight font-semibold" id="routeStatus">17. Dez · Abflug</span>
+      <span class="flex items-center gap-1.5"><span class="font-normal text-ivory/75 hidden sm:inline">Tokyo</span> TYO <span class="text-goldLight">●</span></span>
+    </div>
+    <div class="relative h-1.5 bg-ivory/20 rounded-full overflow-visible">
+      <div id="routeFill" class="h-full bg-gradient-to-r from-goldLight via-gold to-emerald-300 rounded-full transition-all duration-700" style="width: 0%"></div>
+      <div id="plane" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-ivory border-2 border-gold shadow-lg flex items-center justify-center text-xs text-sapphire transition-all duration-700" style="left: 0%" title="Reisefortschritt">
+        ✈
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="gold-hairline max-w-5xl mx-auto w-full opacity-70 mb-8"></div>
+
+<!-- Hauptbereich: Pinterest-Masonry-Board -->
+<main class="relative z-20 max-w-6xl mx-auto w-full px-4 sm:px-8 pb-16 flex-1">
+  <div class="flex items-center justify-between mb-6 px-1">
+    <h2 class="font-serif italic text-xl sm:text-2xl text-ivory drop-shadow-[0_1px_6px_rgba(20,30,48,0.45)]">Advents-Galerie <span class="not-italic text-sm font-sans text-ivory/85 ml-2">01. – 24. Dezember</span></h2>
+    <span id="openCounter" class="text-xs font-semibold text-ivory bg-sapphire/80 backdrop-blur-sm border border-gold/40 px-3.5 py-1.5 rounded-full shadow-sm">0 / 25 entdeckt</span>
+  </div>
+
+  <!-- Masonry Grid für Türchen 1–24 -->
+  <div class="masonry-grid" id="grid"></div>
+
+  <!-- Trenner zum Silvester-Bonus -->
+  <div class="my-12 flex items-center gap-4 max-w-2xl mx-auto">
+    <div class="flex-1 h-px bg-gradient-to-r from-transparent to-gold"></div>
+    <span class="font-serif italic text-lg sm:text-xl text-sageDark font-semibold tracking-wide bg-ivory/80 backdrop-blur-sm px-4 py-1 rounded-full border border-gold/40">Finissage zum Jahreswechsel</span>
+    <div class="flex-1 h-px bg-gradient-to-l from-transparent to-gold"></div>
+  </div>
+
+  <!-- Silvester-Bonus Türchen 31 -->
+  <div class="max-w-sm mx-auto" id="bonus"></div>
+</main>
+
+<!-- Footer -->
+<footer class="relative z-20 border-t border-gold/30 bg-sapphire/95 text-ivory/85 py-8 px-4 text-center text-xs">
+  <p id="foot" class="tracking-wide"></p>
+</footer>
+
+<!-- Museumskatalog / Pinterest-Pin Modal -->
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="catalog-card bg-ivory border-2 border-gold/50 rounded-3xl shadow-catalog overflow-hidden max-h-[90vh] flex flex-col md:flex-row relative">
+    <!-- Schließen-Button -->
+    <button id="closeBtn" aria-label="Schließen" class="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-ivory/95 hover:bg-ruby hover:text-ivory text-ink border border-gold/40 shadow-md flex items-center justify-center text-lg transition-all hover:scale-105 cursor-pointer">
+      ✕
+    </button>
+
+    <!-- Linke / Obere Spalte: Gemälde-Präsentation -->
+    <div class="md:w-1/2 bg-gradient-to-br from-sapphire via-[#22395B] to-sageDark p-5 sm:p-8 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-gold/30 relative min-h-[260px] sm:min-h-[340px]">
+      <div class="w-full flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-ivory/85 mb-3">
+        <span id="dlgDoorBadge" class="font-semibold px-3 py-1 rounded-full bg-ruby/90 text-ivory border border-gold/40">Türchen 01</span>
+        <span id="dlgYearBadge" class="font-serif italic text-base normal-case text-goldLight font-semibold">1875</span>
+      </div>
+
+      <div id="art" class="w-full flex-1 flex items-center justify-center my-auto"></div>
+
+      <div class="w-full mt-4 pt-3 border-t border-gold/30 flex items-center justify-between text-[11px] text-ivory/85">
+        <span id="dlgMuseum" class="truncate pr-2">Sammlung</span>
+        <a id="dlgWikiLink" href="#" target="_blank" rel="noopener" class="shrink-0 text-goldLight hover:text-ivory underline underline-offset-4 font-medium transition-colors">
+          Wikimedia Commons ↗
+        </a>
+      </div>
+    </div>
+
+    <!-- Rechte / Untere Spalte: Kuratierter Katalogtext -->
+    <div class="md:w-1/2 p-6 sm:p-8 overflow-y-auto catalog-scroll space-y-6 bg-gradient-to-b from-ivory to-cream">
+      <div>
+        <p id="dlgArtist" class="text-xs uppercase tracking-[0.2em] text-ruby font-bold mb-1"></p>
+        <h2 id="dlgTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-ink leading-tight"></h2>
+        <p id="dlgSummary" class="mt-3 text-sm sm:text-[15px] text-ink/90 leading-relaxed"></p>
+      </div>
+
+      <!-- Kunsthistorischer Deep Dive & Studien -->
+      <div class="bg-gradient-to-br from-[#FDF5F3] to-[#F9EAE6] border border-ruby/25 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-ruby"></span>
+          <h3 class="text-xs uppercase tracking-[0.18em] font-bold text-ruby">Kunstgeschichte &amp; Hintergründe</h3>
+        </div>
+        <p id="dlgFact" class="text-sm text-ink/90 leading-relaxed"></p>
+      </div>
+
+      <!-- Japan Reisetipp -->
+      <div class="bg-gradient-to-br from-[#F1F7F4] to-[#E3EFE9] border border-sage/30 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-sage"></span>
+          <h3 class="text-xs uppercase tracking-[0.18em] font-bold text-sageDark">Notiz für Tokyo &amp; Japan</h3>
+        </div>
+        <p id="dlgJapan" class="text-sm text-ink/90 leading-relaxed"></p>
+      </div>
+
+      <!-- Vokabeln des Tages -->
+      <div class="pt-1">
+        <h3 id="dlgWordHeader" class="text-xs uppercase tracking-[0.18em] font-bold text-sapphire mb-3">Wort des Tages</h3>
+        <div class="grid grid-cols-1 gap-3">
+          <div id="dlgWordJp" class="bg-ivory border border-sapphire/20 rounded-2xl p-4 shadow-sm"></div>
+          <div id="dlgWordTa" class="bg-ivory border border-ruby/20 rounded-2xl p-4 shadow-sm hidden"></div>
+        </div>
+      </div>
+    </div>
   </div>
 </dialog>
 
 <script>
-/* ====== HIER ANPASSEN ====== */
+/* ====== KONFIGURATION ====== */
 const YEAR = 2026;
-const MET = new Date(2024, 0, 28);      // Kennenlernen 28.01.2024
-const TOGETHER = new Date(2024, 3, 21); // zusammen seit 21.04.2024
-const NAME = "Schatz";
-/* ============================ */
-const dTog = Math.floor((Date.now() - TOGETHER) / 864e5);
 
-/* a=Künstler, t=Titel, y=Jahr, q=Suchbegriff für das Bild (Wikipedia), img=optional eigene Bilddatei, p=Satz zum Bild, f=Fun Fact, j=Japan-Tipp, w=[Japanisch, Umschrift, Deutsch] */
+/*
+ * Katalog-Datenbank (D):
+ * Jedes Werk nutzt einen verifizierten, eindeutigen Wikimedia-Commons-Dateinamen (`file`)
+ * des echten Gemäldes (keine Künstlerporträts, keine Fotografien, keine Duplikate).
+ * aspect: Steuert die sanfte Pinterest-Masonry-Höhe der Karten ('tall', 'wide', 'square', 'portrait').
+ */
 const D = {
-1:{a:"Gustave Caillebotte",t:"Die Parkettschleifer",y:1875,q:"Caillebotte The Floor Scrapers",p:"Männer bei der Arbeit, so ehrlich gemalt, dass der Salon das Bild erst ablehnte.",f:"Wir haben uns am 28.01.2024 kennengelernt und sind am 21.04.2024 zusammengekommen. Dazwischen liegen genau 84 Tage, also 12 Wochen. Beide Tage waren Sonntage.",j:"Alles beginnt mit dem Visum-Check: Für kurze Aufenthalte brauchen Deutsche meist keins, aber der Reisepass muss gültig sein. Einreise und Zoll kannst du vorab bei „Visit Japan Web“ anlegen.",w:["初めまして","Hajimemashite","Freut mich, dich kennenzulernen"]},
-2:{a:"Berthe Morisot",t:"Die Wiege",y:1872,q:"Berthe Morisot The Cradle",p:"Ein stiller Moment, wie ihn nur Morisot malen konnte. Sie stellte als eine der wenigen Frauen bei den Impressionisten aus.",f:"Zwischen Stuttgart und Frankfurt liegen etwa 150 km Luftlinie und mit dem ICE gut eine Stunde. Zwischen Frankfurt und Tokyo sind es rund 9.300 km, also etwa das 60-Fache.",j:"Fotografiere Pass, Flugdaten und Buchungen und schick sie dir selbst per Mail. Das hilft, falls etwas verloren geht.",w:["すみません","Sumimasen","Entschuldigung / Hallo (um jemanden anzusprechen)"]},
-3:{a:"Max Liebermann",t:"Terrasse im Restaurant Jacob in Nienstedten",y:1902,q:"Max Liebermann Terrasse im Restaurant Jacob in Nienstedten",p:"Deutscher Impressionismus: Kaffee, Sonne und Menschen im Grünen. Ich habe es für dich ausgesucht, weil ich mir uns dort vorstelle.",f:"Am 28.01.2024 war Vollmond erst seit drei Tagen vorbei (25.01.). Am 21.04. war er fast wieder da, am 24.04. war Vollmond.",j:"Japan ist moderner, als man denkt, aber Bargeld ist oft wichtig, besonders in kleinen Cafés und Schreinen. Geldautomaten in 7-Eleven-Filialen und bei der Post akzeptieren meist ausländische Karten.",w:["現金","Genkin","Bargeld"]},
-4:{a:"Alfred Sisley",t:"Schnee in Louveciennes",y:1878,q:"Sisley Snow at Louveciennes",p:"Der Winter, so leise gemalt, dass man fast hört, wie der Schnee knirscht.",f:"Am 28.01.2024 gewann Jannik Sinner die Australian Open, seinen ersten Grand-Slam-Titel. Ein guter Tag für Neuanfänge.",j:"In Japan gibt es 100 Volt und flache Stecker mit zwei Stiften. Deutsche Stecker passen nicht, du brauchst einen Adapter. Die meisten Handy- und Laptopnetzteile vertragen die Spannung.",w:["大丈夫です","Daijōbu desu","Alles gut / Nein, danke"]},
-5:{a:"Childe Hassam",t:"Winter am Union Square",y:1894,q:"Childe Hassam Winter in Union Square",p:"Ein amerikanischer Impressionist, der Städte bei Schnee und Licht liebte. Ich finde, es sieht aus wie ein Dezemberabend in Frankfurt.",f:"Am 28.01.1958, also genau 66 Jahre vor unserem Kennenlernen, wurde der Lego-Stein patentiert. Perfekt für eine Porsche-Ingenieurin, die gern Dinge zusammensetzt.",j:"Eine eSIM für Japan ist oft günstiger als Roaming und lässt sich schon zu Hause einrichten. Google Maps zeigt Bahnverbindungen und Gleise dort sehr zuverlässig.",w:["Wi-Fi はありますか？","Wi-Fi wa arimasu ka?","Gibt es hier WLAN?"]},
-6:{a:"Frédéric Bazille",t:"Das Atelier in der Rue de la Condamine",y:1870,q:"Bazille The Artist's Studio, Rue de la Condamine",p:"Freunde im Atelier, und mittendrin Monet und Renoir. Dieses Bild zeigt, wie viel Spaß gemeinsames Malen macht.",f:"Studien zur „Selbsterweiterung“ (Arthur Aron) zeigen: Paare, die gemeinsam etwas Neues ausprobieren, sind zufriedener. Unser erstes Date mit Malen war also wissenschaftlich fundiert.",j:"Trinkgeld ist in Japan nicht üblich. Ein freundliches Danke reicht. Es gilt außerdem als unhöflich, im Gehen zu essen oder zu trinken, also trink deinen Kaffee am Automaten oder im Laden.",w:["ありがとうございます","Arigatō gozaimasu","Vielen Dank"]},
-7:{a:"Eugène Boudin",t:"Der Strand von Trouville",y:1863,q:"Eugène Boudin Beach at Trouville",p:"Boudin war Monets Lehrer und brachte ihm bei, draußen zu malen. Ohne ihn gäbe es den Impressionismus vielleicht nicht.",f:"Das Frankfurter Bankenviertel hat zwei Türme, die „Soll und Haben“ heißen. Dein Arbeitgeber sitzt also buchstäblich zwischen Soll und Haben.",j:"Die Konbini (7-Eleven, Lawson, FamilyMart) verkaufen guten Kaffee aus dem Automaten, meist für rund 100 bis 200 Yen. Perfekt für unterwegs, aber trink ihn vor dem Laden.",w:["おいしい","Oishii","Lecker"]},
-8:{a:"Eva Gonzalès",t:"Eine Loge im Théâtre des Italiens",y:1874,q:"Eva Gonzalès A Box at the Théâtre des Italiens",p:"Eine selbstbewusste junge Frau im Rampenlicht, gemalt von Manets einziger offizieller Schülerin.",f:"Porsche wurde 1931 in Stuttgart als Konstruktionsbüro gegründet, der erste Porsche (356) entstand 1948. Das Wappen vereint das Stuttgarter Rössle mit dem Wappen von Württemberg.",j:"Viele Museen verlangen Tickets mit Zeitfenster, die du online vorab buchst. Spontan kann es an beliebten Tagen voll sein.",w:["きれい","Kirei","Schön / hübsch"]},
-9:{a:"Pierre-Auguste Renoir",t:"La Grenouillère",y:1869,q:"La Grenouillère Renoir 1869",p:"Renoir und Monet saßen hier nebeneinander und malten dasselbe Ufer. So, wie wir beim ersten Date nebeneinander saßen.",f:"Beim ersten Date haben wir gemalt, und das hat Tradition: 1869 malten Monet und Renoir am selben Ufer die gleiche Szene. Daraus entstand der Impressionismus.",j:"Eine Suica- oder PASMO-Karte funktioniert in Tokyos Bahnen und in Konbini. Mit dem iPhone kannst du sie direkt in der Wallet-App einrichten.",w:["駅はどこですか？","Eki wa doko desu ka?","Wo ist der Bahnhof?"]},
-10:{a:"Lovis Corinth",t:"Walchensee",y:1920,q:"Lovis Corinth Walchensee",p:"Ein deutscher Maler, der mit kräftigen Farben fast schon expressionistisch wurde. Seine Alpenseen sind meine Lieblinge.",f:"Am 21.04. steht die Sonne im Sternzeichen Stier. Im Dezember sieht man das Sternbild abends hoch am Himmel, mit den Plejaden, die auf Japanisch „Subaru“ heißen. Ja, wie das Auto.",j:"Ende Dezember bis etwa 3. Januar haben viele Museen, Restaurants und Läden geschlossen, denn dann ist in Japan Neujahr. Prüf deine Ziele deshalb vorher auf der offiziellen Website.",w:["お会計お願いします","Okaikei onegaishimasu","Die Rechnung, bitte"]},
-11:{a:"Gustave Caillebotte",t:"Dächer im Schnee",y:1878,q:"Caillebotte Rooftops in the Snow",p:"Paris von oben im Winter. Ruhig, klar, ein bisschen einsam, aber warm, weil man weiß, dass jemand wartet.",f:`Wenn wir seit unserem Zusammenkommen jeden Tag facetimen, sind das schon etwa ${dTog.toLocaleString("de-DE")} Gespräche. Ich zähle sie nicht, ich genieße sie.`,j:"Mülleimer sind in Japan selten. Nimm deinen Müll einfach mit, bis du einen findest oder wieder im Hotel bist.",w:["これをください","Kore o kudasai","Dieses hier, bitte"]},
-12:{a:"Mary Cassatt",t:"Das Bad des Kindes",y:1893,q:"Mary Cassatt The Child's Bath",p:"Cassatt war von japanischen Farbholzschnitten begeistert. Das sieht man an den flachen Farben und klaren Linien.",f:"Eine Studie von 2015 (Dargie et al.) fand keinen Unterschied in der Beziehungsqualität zwischen Fern- und Nahbeziehungen. Wir sind also statistisch gesehen gut aufgestellt.",j:"Bahnhöfe haben Schließfächer, falls du Gepäck loswerden willst. Größeres Gepäck lässt sich per „Takkyūbin“ von Hotel zu Hotel schicken.",w:["愛してる","Aishiteru","Ich liebe dich"]},
-13:{a:"Joaquín Sorolla",t:"Spaziergang am Meer",y:1909,q:"Joaquín Sorolla Strolling along the Seashore",p:"Ein spanischer Maler des Lichts. Ich sehe darin die Leichtigkeit, die du mir gibst.",f:"Im Dezember liegen 8 Stunden Zeitunterschied zwischen uns. Wenn es bei dir 20 Uhr ist, ist es bei mir 12 Uhr mittags.",j:"In Bahnen und Bussen wird nicht telefoniert und eher leise gesprochen. Stell dein Handy auf lautlos.",w:["おはよう","Ohayō","Guten Morgen"]},
-14:{a:"Berthe Morisot",t:"Ein Sommertag",y:1879,q:"Berthe Morisot Summer's Day",p:"Zwei Frauen auf einem Boot im Bois de Boulogne. Man hört das Wasser fast plätschern.",f:"Wenn du in Japan aufwachst, geht bei mir gerade der Tag zu Ende. Dein Morgenkaffee ist mein Gute-Nacht-Gespräch.",j:"Fast jedes Taxi hat eine automatische Hintertür. Du musst sie nicht selbst öffnen oder schließen.",w:["おやすみ","Oyasumi","Gute Nacht"]},
-15:{a:"Claude Monet",t:"Die Elster",y:1869,q:"Monet The Magpie 1869",p:"Eine winzige Elster auf einem Zaun, mitten im Schnee. Monet hat diesen Winter wirklich geliebt.",f:"Der Salon lehnte „Die Elster“ 1869 ab, heute hängt sie im Musée d’Orsay. Manchmal dauert es, bis die Welt etwas Schönes erkennt.",j:"Frag in Cafés nach „Hot“ (ホット) oder „Iced“ (アイス). Im Winter ist Heißkaffee die Standardwahl.",w:["乾杯","Kanpai","Prost"]},
-16:{a:"Paul Signac",t:"Porträt von Félix Fénéon",y:1890,q:"Paul Signac Portrait of Félix Fénéon",p:"Ein Bild mit einem Hintergrund, der wie ein japanisches Muster aussieht. Es zeigt, wie sehr Japan die Kunst in Europa beeinflusst hat.",f:"Japanische Legenden erzählen vom „roten Faden des Schicksals“, der zwei Menschen verbindet. Ich habe das Ende bei dir gefunden.",j:"Morgen fliegst du. Schlaf heute Nacht gut, trink viel Wasser im Flugzeug und stell deine Uhr nach dem Start auf Tokyo-Zeit.",w:["赤い糸","Akai ito","Der rote Faden des Schicksals"]},
-17:{a:"Vincent van Gogh",t:"Brücke im Regen (nach Hiroshige)",y:1887,q:"Van Gogh Bridge in the Rain after Hiroshige",p:"Van Gogh war nie in Japan, aber er kopierte Hiroshige. Du bist jetzt dort, wo dieses Bild herkommt.",f:"Willkommen im Land der Inspiration. Wir sind 8 Stunden und 9.300 km auseinander, aber du bist mir näher als jeder Zeitunterschied.",j:"Gegen Jetlag helfen Tageslicht, ein Spaziergang und früh ins Bett. Wenn du erst gegen 21 Uhr müde wirst, hast du es schon fast geschafft.",w:["ただいま","Tadaima","Ich bin da / Ich bin zurück"]},
-18:{a:"Kuroda Seiki",t:"Am See",y:1897,q:"Kuroda Seiki Lakeside 1897",p:"Kuroda brachte den Impressionismus nach Japan. Er studierte in Paris eigentlich Jura und wurde dann doch Maler.",f:"Er ging 1884 nach Paris, um Jura zu studieren, wechselte aber zur Malerei. Manchmal ist der Umweg der richtige Weg.",j:"Das Nationalmuseum für Westliche Kunst in Ueno hat eine große Sammlung europäischer Kunst, darunter Monet, und das Gebäude stammt von Le Corbusier (UNESCO-Welterbe).",w:["頑張って","Ganbatte","Du schaffst das!"]},
-19:{a:"Claude Monet",t:"La Japonaise",y:1876,q:"Monet La Japonaise Camille Monet in Japanese Costume",p:"Monets Frau Camille im Kimono vor Fächern. Eine Hommage an die Faszination Europas für Japan.",f:"Das Bild ist ein Liebesbrief an Japan, gemalt von einem Mann, der nie dort war. Du schreibst jetzt sein Gegenstück: von dort aus.",j:"teamLab Borderless in Azabudai Hills ist ein Museum aus Licht und Bewegung. Tickets bucht man vorab online, bequeme Schuhe sind Pflicht.",w:["すごい","Sugoi","Wow / Unglaublich"]},
-20:{a:"Camille Pissarro",t:"Raureif",y:1873,q:"Camille Pissarro Hoar Frost",p:"Der Maler der einfachen Dinge, gemalt in kalter Morgenluft.",f:"Die erste Dose Kaffee kam 1969 aus Japan (UCC). Heute gibt es an fast jeder Ecke Automaten, die Kaffee in Dosen verkaufen.",j:"Kissaten sind traditionelle japanische Kaffeehäuser, oft mit Siphon-Kaffee und dunklem Holz. In manchen alten Kissaten darf noch geraucht werden, frag also ggf. nach einem Nichtraucherplatz.",w:["コーヒー","Kōhī","Kaffee"]},
-21:{a:"Claude Monet",t:"Seerosen",y:1916,q:"Monet Water Lilies 1916",p:"Monets späte Seerosen sind fast schon abstrakt. In Japan hängen sie sogar unter der Erde.",f:"Fünf Seerosenbilder von Monet hängen im Chichu Art Museum auf Naoshima, in einem Raum, der nur vom Tageslicht beleuchtet wird.",j:"Naoshima erreichst du per Fähre ab Okayama oder Takamatsu. Das Chichu Art Museum ist montags geschlossen und braucht eine Reservierung. Plane einen ganzen Tag ein.",w:["海","Umi","Meer"]},
-22:{a:"Armand Guillaumin",t:"Sonnenuntergang in Ivry",y:1873,q:"Armand Guillaumin Sunset at Ivry",p:"Ein Impressionist, der oft unterschätzt wird. Dabei sind seine Farben mutiger als bei den meisten.",f:"Guillaumin gewann 1891 in der Lotterie 100.000 Francs und konnte endlich nur noch malen. Ich wünsche dir auch mal so einen Glücksmoment.",j:"Im Viertel Jimbocho gibt es Dutzende Antiquariate, viele auf Kunst und Holzschnitte spezialisiert. Geh ohne Plan hinein und lass dich überraschen.",w:["本","Hon","Buch"]},
-23:{a:"Pierre-Auguste Renoir",t:"Die Regenschirme",y:1886,q:"Renoir The Umbrellas",p:"Ein Bild, das sich über Jahre verändert hat: Die Mode der Kleider zeigt zwei verschiedene Jahre.",f:"Renoir malte dieses Bild über etwa fünf Jahre. Wenn du genau hinsiehst, erkennst du zwei verschiedene Mode-Epochen darin.",j:"Im Winter regnet es in Tokyo seltener, aber falls doch: Konbini verkaufen Einwegschirme für ein paar Hundert Yen.",w:["雨","Ame","Regen"]},
-24:{a:"Camille Pissarro",t:"Boulevard Montmartre bei Nacht",y:1897,q:"Pissarro Boulevard Montmartre at Night",p:"Eine Stadt im Lichterglanz, passend zu Heiligabend.",f:`Heute ist (je nach Zeitzone) Vollmond. Du und ich sehen denselben Mond, nur 8 Stunden zeitversetzt. Ich liebe dich, ${NAME}.`,j:"In Japan ist Heiligabend ein Date-Abend. Viele essen Kentucky Fried Chicken, oft vorbestellt. Reserviere früh!",w:["メリークリスマス","Merī Kurisumasu","Frohe Weihnachten"]},
-31:{a:"Claude Monet",t:"Impression, Sonnenaufgang",y:1872,q:"Impression, Sunrise Monet",p:"Dieses Bild gab dem Impressionismus seinen Namen. Passend, denn Japan feiert gleich den ersten Sonnenaufgang des Jahres.",f:"Am 1. Januar schauen viele Japaner den ersten Sonnenaufgang (Hatsuhinode) an. Ich wünsche uns ein Jahr voller guter Morgen, egal ob wir zusammen sind oder per FaceTime.",j:"Zu Silvester läuten Tempel 108-mal die Glocke. Am 1. Januar besucht man einen Schrein (Hatsumode), dort kann es sehr voll sein.",w:["あけましておめでとうございます","Akemashite omedetō gozaimasu","Frohes neues Jahr"]}
+  1: {
+    a: "Gustave Caillebotte",
+    t: "Die Parkettschleifer (Les raboteurs de parquet)",
+    y: 1875,
+    museum: "Musée d'Orsay, Paris",
+    aspect: "wide",
+    file: "Gustave Caillebotte - The Floor Planers - Google Art Project.jpg",
+    p: "Drei Arbeiter mit nacktem Oberkörper ziehen in einer Pariser Altbauwohnung mit scharfen Ziehklingen das Eichenparkett ab. Caillebotte wählt eine steile Aufsicht und lässt das Gegenlicht des Balkonfensters über die schweißglänzenden Rücken und die gekräuselten Holzspäne gleiten.",
+    f: "Als Caillebotte das Gemälde 1875 beim offiziellen Pariser Salon einreichte, wies es die Jury als „vulgär“ zurück – körperliche Schwerstarbeit galt damals nur in idealisierten Bauernszenen als bildwürdig, nicht aber bei städtischen Handwerkern. Infrarot- und Röntgenuntersuchungen im Musée d'Orsay zeigten, dass Caillebotte die Perspektive der Bodenbretter akribisch mit dem Lineal konstruierte, um den Eindruck einer steil nach hinten ansteigenden Bühne zu erzeugen. Der Künstler, selbst aus einer wohlhabenden Textilindustriellen-Familie stammend, nutzte sein Vermögen später, um die Werke seiner mittellosen Freunde Monet, Renoir und Pissarro aufzukaufen.",
+    j: "Alles beginnt mit dem Visum-Check: Für kurze Aufenthalte brauchen Deutsche meist keins, aber der Reisepass muss gültig sein. Einreise und Zoll kannst du vorab bei „Visit Japan Web“ anlegen.",
+    w: ["初めまして", "Hajimemashite", "Freut mich, dich kennenzulernen"],
+    ta: ["வணக்கம்", "Vanakkam", "Hallo / Willkommen"]
+  },
+  2: {
+    a: "Berthe Morisot",
+    t: "Die Wiege (Le Berceau)",
+    y: 1872,
+    museum: "Musée d'Orsay, Paris",
+    aspect: "portrait",
+    file: "Berthe Morisot, Le berceau, 1872.jpg",
+    p: "Berthe Morisot porträtiert ihre Schwester Edma, die versonnen an der Wiege ihrer schlafenden Tochter Blanche wacht. Ein hauchzarter Tüllschleier trennt und verbindet Mutter und Kind zugleich, gehalten in fein abgestuften Weiß-, Grau- und Rosétönen.",
+    f: "„Die Wiege“ war 1874 auf der allerersten Ausstellung der Impressionisten zu sehen – Morisot war dort die einzige Frau unter den Gründungsmitgliedern. Kunsthistorische Analysen ihrer Pinselführung belegen, dass sie mit offenen, federnden Strichen arbeitete und bewusst ungrundierte Leinwandstellen stehen ließ, um das Licht von innen heraus strahlen zu lassen. Obwohl Kritiker ihre Malerei oft auf vermeintlich „weibliche“ Häuslichkeit reduzierten, galt sie unter Kollegen wie Édouard Manet und Stéphane Mallarmé als eine der radikalsten Koloristinnen ihrer Generation.",
+    j: "Fotografiere Pass, Flugdaten und Buchungen und schick sie dir selbst per Mail. Das hilft, falls etwas verloren geht.",
+    w: ["すみません", "Sumimasen", "Entschuldigung / Hallo (um jemanden anzusprechen)"],
+    ta: ["நன்றி", "Nandri", "Danke"]
+  },
+  3: {
+    a: "Gustave Caillebotte",
+    t: "Straße in Paris, Regenwetter",
+    y: 1877,
+    museum: "Art Institute of Chicago",
+    aspect: "wide",
+    file: "Gustave Caillebotte - Paris Street; Rainy Day - Google Art Project.jpg",
+    p: "An einer weitläufigen Kreuzung nahe dem Bahnhof Saint-Lazare schreiten elegische Pariser unter glänzend nassen Regenschirmen über das regennasse Kopfsteinpflaster. Die monumentale Komposition verbindet die kühle Strenge der Haussmann-Architektur mit der flüchtigen Atmosphäre eines Regentags.",
+    f: "Mit über zwei mal zweieinhalb Metern besitzt dieses Werk das Format klassischer Historienmalerei, widmet es aber völlig unspektakulären Passanten im Regen. Studien der Kompositionsgeometrie zeigen, dass Caillebotte eine komplexe zweipunktige Weitwinkel-Perspektive wählte, die den Eindruck eines fotografischen Schnappschusses erzeugt, obwohl die Figuren einzeln im Atelier konstruiert wurden. Pigmentanalysen des Art Institute of Chicago belegten zudem, dass der silbrig-violette Glanz des Pflasters durch feine Lasuren aus Kobaltblau und Bleiweiß entstand.",
+    j: "Japan ist moderner, als man denkt, aber Bargeld ist oft wichtig, besonders in kleinen Cafés und Schreinen. Geldautomaten in 7-Eleven-Filialen und bei der Post akzeptieren meist ausländische Karten.",
+    w: ["現金", "Genkin", "Bargeld"]
+  },
+  4: {
+    a: "Edward Hopper",
+    t: "Nighthawks (Nachtschwärmer)",
+    y: 1942,
+    museum: "Art Institute of Chicago",
+    aspect: "wide",
+    file: "Nighthawks by Edward Hopper 1942.jpg",
+    p: "Durch die gebogene, rahmenlose Glasscheibe eines nächtlichen Diners fällt grelles Leuchtstofflicht auf die menschenleere Straße. Vier Personen verharren schweigend an der dreieckigen Theke, isoliert in einer zeitlosen Großstadtnacht.",
+    f: "Hopper malte „Nighthawks“ unmittelbar nach dem Angriff auf Pearl Harbor, als in New York Verdunkelungsübungen stattfanden – dennoch wehrte er sich stets gegen eine rein politische Deutung und sagte, er habe unbewusst die Einsamkeit einer großen Stadt gemalt. Bemerkenswert ist ein architektonisches Detail: Das Diner besitzt keinerlei sichtbare Eingangstür nach draußen, was die Figuren wie in einem gläsernen Aquarium einschließt. Seine Frau Josephine Hopper stand für die rothaarige Frau im roten Kleid Modell und dokumentierte die Entstehung des Bildes akribisch in ihren Skizzenbüchern.",
+    j: "In Japan gibt es 100 Volt und flache Stecker mit zwei Stiften. Deutsche Stecker passen nicht, du brauchst einen Adapter. Die meisten Handy- und Laptopnetzteile vertragen die Spannung.",
+    w: ["大丈夫です", "Daijōbu desu", "Alles gut / Nein, danke"]
+  },
+  5: {
+    a: "Raja Ravi Varma",
+    t: "Galaxie der Musikerinnen (Galaxy of Musicians)",
+    y: 1889,
+    museum: "Sri Jayachamarajendra Art Gallery, Mysuru",
+    aspect: "wide",
+    file: "Raja Ravi Varma - Galaxy of Musicians.jpg",
+    p: "Elf Musikerinnen aus unterschiedlichsten Regionen Indiens versammeln sich in prachtvollen Seidensaris und traditionellem Schmuck zu einem gemeinsamen Konzert. Jede Frau hält ein charakteristisches Instrument wie die Veena, die Sitar, die Sarangi oder die Tabla.",
+    f: "Raja Ravi Varma schuf dieses monumentale Gruppenbildnis 1889 für den Maharaja von Baroda, um die kulturelle und musikalische Vielfalt des indischen Subkontinents in einer einzigen harmonischen Komposition zu vereinen. Kunsthistoriker heben hervor, wie Varma hier erstmals die akademische europäische Ölmalerei – mit realistischem Faltenwurf und Lichtführung – mit der traditionellen indischen Ikonografie und Kleidungskunde verschmolz. Dank seiner eigenen Lithografie-Presse in Mumbai wurden seine Gemälde in Millionenauflage gedruckt und prägten die visuelle Kultur Indiens bis ins Kino hinein.",
+    j: "Eine eSIM für Japan ist oft günstiger als Roaming und lässt sich schon zu Hause einrichten. Google Maps zeigt Bahnverbindungen und Gleise dort sehr zuverlässig.",
+    w: ["Wi-Fi はありますか？", "Wi-Fi wa arimasu ka?", "Gibt es hier WLAN?"],
+    ta: ["தமிழ்", "Tamil", "Tamil (die Sprache)"]
+  },
+  6: {
+    a: "Frédéric Bazille",
+    t: "Das Atelier in der Rue de la Condamine",
+    y: 1870,
+    museum: "Musée d'Orsay, Paris",
+    aspect: "square",
+    file: "Frédéric Bazille - The Artist's Studio, Rue de la Condamine - Google Art Project.jpg",
+    p: "Lichtdurchflutet öffnet sich Bazilles Pariser Atelier als Treffpunkt der jungen Avantgarde: Édouard Manet begutachtet mit Hut eine Staffelei, während Pierre-Auguste Renoir und Émile Zola auf der Treppe debattieren. Bazille selbst steht hochgewachsen in der Bildmitte.",
+    f: "Dieses Gemälde ist ein einzigartiges Gemeinschaftswerk der Kunstgeschichte: Bazille malte den Raum und seine Freunde, doch seine eigene Figur in der Mitte wurde tatsächlich von Édouard Manet in das Bild hineingemalt. Röntgenaufnahmen des Musée d'Orsay enthüllten, dass an den Wänden exakt jene Werke hängen, die vom konservativen Pariser Salon abgelehnt worden waren – das Bild ist also ein visuelles Manifest der Rebellion. Tragischerweise fiel Bazille nur wenige Monate nach Vollendung des Bildes mit erst 28 Jahren im Deutsch-Französischen Krieg.",
+    j: "Trinkgeld ist in Japan nicht üblich. Ein freundliches Danke reicht. Es gilt außerdem als unhöflich, im Gehen zu essen oder zu trinken, also trink deinen Kaffee am Automaten oder im Laden.",
+    w: ["ありがとうございます", "Arigatō gozaimasu", "Vielen Dank"],
+    ta: ["அன்பு", "Anbu", "Liebe"]
+  },
+  7: {
+    a: "Émile Bernard",
+    t: "Bretoninnen auf der Wiese (Le Pardon de Pont-Aven)",
+    y: 1888,
+    museum: "Musée d'Orsay, Paris",
+    aspect: "wide",
+    file: "Emile Bernard - Breton Women in the Meadow (Le Pardon de Pont-Aven).jpg",
+    p: "Auf einer leuchtend grünen Wiese stehen und sitzen bretonische Frauen in ihren charakteristischen weißen Hauben und schwarzen Trachten in feierlicher Stille beieinander. Starke dunkle Konturen fassen die Farbflächen ein wie Blei-Stege ein mittelalterliches Kirchenfenster.",
+    f: "Mit diesem Bild begründete der erst 20-jährige Émile Bernard 1888 den sogenannten Cloisonnismus – benannt nach der mittelalterlichen Emaille-Technik, bei der Farbflächen durch Metallstege getrennt werden. Als Bernard das Werk nach Pont-Aven mitbrachte, war Paul Gauguin davon so elektrisiert, dass er seinen eigenen Malstil schlagartig änderte und im selben Sommer seine berühmte „Vision nach der Predigt“ schuf. Auch Vincent van Gogh war so begeistert von dem Bild, dass er eine eigene Aquarellkopie davon anfertigte.",
+    j: "Die Konbini (7-Eleven, Lawson, FamilyMart) verkaufen guten Kaffee aus dem Automaten, meist für rund 100 bis 200 Yen. Perfekt für unterwegs, aber trink ihn vor dem Laden.",
+    w: ["おいしい", "Oishii", "Lecker"]
+  },
+  8: {
+    a: "Edward Hopper",
+    t: "Früher Sonntagmorgen (Early Sunday Morning)",
+    y: 1930,
+    museum: "Whitney Museum of American Art, New York",
+    aspect: "wide",
+    file: "Early Sunday Morning by Edward Hopper.jpg",
+    p: "Das tiefe, warme Licht der frühen Morgensonne streift eine zweistöckige Ladenzeile an der New Yorker Seventh Avenue und wirft lange Schatten über den verlassenen Gehweg. Jedes der oberen Fenster erzählt durch leicht verschobene Vorhänge von verborgenem Leben.",
+    f: "Obwohl das Gemälde wie eine exakte topografische Aufnahme der Seventh Avenue wirkt, entfernte Hopper beim Malen systematisch alle störenden Schilder, Menschen und Autos, um eine fast meditative Stille zu erzeugen. Ursprünglich hatte Hopper eine kleine menschliche Figur in eines der oberen Fenster gemalt, übermalte sie jedoch wieder, damit nichts die strenge horizontale Architektur stört. Ein rot-weiß-blauer Friseurpfosten und ein Hydrant setzen die einzigen vertikalen Akzente in diesem Meisterwerk über Licht und Zeit.",
+    j: "Viele Museen verlangen Tickets mit Zeitfenster, die du online vorab buchst. Spontan kann es an beliebten Tagen voll sein.",
+    w: ["きれい", "Kirei", "Schön / hübsch"]
+  },
+  9: {
+    a: "Pierre-Auguste Renoir",
+    t: "La Grenouillère",
+    y: 1869,
+    museum: "Nationalmuseum, Stockholm",
+    aspect: "wide",
+    file: "Pierre-Auguste Renoir - La Grenouillère - Google Art Project.jpg",
+    p: "Am beliebten Pariser Ausflugslokal „La Grenouillère“ (dem Froschteich) auf der Seine-Insel Croissy flirrt das Sonnenlicht über dem gekräuselten Wasser und den kleinen Ruderbooten. Renoir zerlegt die Spiegelungen in unzählige schnelle, leuchtende Farbtupfer.",
+    f: "Im Spätsommer 1869 stellten Pierre-Auguste Renoir und Claude Monet ihre Staffeleien buchstäblich Seite an Seite am Ufer von Croissy auf und malten exakt dasselbe Motiv. Kunsthistoriker betrachten diese gemeinsamen Sitzungen als die eigentliche Geburtsstunde des Impressionismus: Beide erkannten, dass Schatten nicht schwarz oder braun sind, sondern aus den Komplementärfarben des reflektierten Lichts bestehen. Während Monet stärker die strengen Linien der Stege betonte, konzentrierte sich Renoir auf das lebendige Treiben der Ausflügler.",
+    j: "Eine Suica- oder PASMO-Karte funktioniert in Tokyos Bahnen und in Konbini. Mit dem iPhone kannst du sie direkt in der Wallet-App einrichten.",
+    w: ["駅はどこですか？", "Eki wa doko desu ka?", "Wo ist der Bahnhof?"]
+  },
+  10: {
+    a: "Paul Gauguin",
+    t: "Die Vision nach der Predigt (Jakobs Kampf mit dem Engel)",
+    y: 1888,
+    museum: "Scottish National Gallery, Edinburgh",
+    aspect: "square",
+    file: "Paul Gauguin - Vision After the Sermon (Jacob Wrestling with the Angel) - Google Art Project.jpg",
+    p: "Vor einem leuchtend zinnoberroten Hintergrund ringt der biblische Jakob mit einem Engel, beobachtet von betenden bretonischen Bäuerinnen. Ein diagonaler Apfelbaumstamm trennt die reale Welt der Kirchgängerinnen von ihrer inneren religiösen Vision.",
+    f: "Mit diesem Werk brach Gauguin endgültig mit dem Impressionismus: Statt die Natur abzubilden, malte er eine innere Vorstellung und wählte für die Wiese ein reines, ungemischtes Zinnoberrot. Die kühne Diagonale des Baumstamms ist direkt von japanischen Ukiyo-e-Holzschnitten (insbesondere Hokusai und Hiroshige) inspiriert, die Gauguin intensiv sammelte. Gauguin bot das Bild zunächst der kleinen Dorfkirche in Nizon als Geschenk an, doch der Pfarrer lehnte es entsetzt ab, weil er es für einen schlechten Scherz hielt.",
+    j: "Ende Dezember bis etwa 3. Januar haben viele Museen, Restaurants und Läden geschlossen, denn dann ist in Japan Neujahr. Prüf deine Ziele deshalb vorher auf der offiziellen Website.",
+    w: ["お会計お願いします", "Okaikei onegaishimasu", "Die Rechnung, bitte"],
+    ta: ["தோசை", "Thosai", "Dosa"]
+  },
+  11: {
+    a: "Camille Pissarro",
+    t: "Boulevard Montmartre, Frühling",
+    y: 1897,
+    museum: "Israel Museum, Jerusalem",
+    aspect: "wide",
+    file: "Camille Pissarro - Boulevard Montmartre, Spring - Google Art Project.jpg",
+    p: "Aus der erhöhten Perspektive eines Hotelzimmers öffnet sich der Pariser Boulevard Montmartre in einem sanften Bogen voller Kutschen, Passanten und zart ergrünender Bäume. Das helle Frühlingslicht lässt die Kalksteinfassaden in Pastelltönen schimmern.",
+    f: "Aufgrund einer chronischen Augenentzündung konnte Camille Pissarro 1897 nicht mehr im Freien bei Wind und Wetter arbeiten, weshalb er sich im Grand Hôtel de Russie einmietete und den Boulevard durch das geschlossene Fenster malte. Zwischen Februar und April schuf er so eine Serie von 14 Gemälden desselben Straßenabschnitts zu unterschiedlichen Tageszeiten und Witterungen – von nebligen Wintermorgen bis zu sonnigen Frühlingstagen. Diese Serienmalerei beeinflusste die moderne Stadtlandschaft nachhaltig.",
+    j: "Mülleimer sind in Japan selten. Nimm deinen Müll einfach mit, bis du einen findest oder wieder im Hotel bist.",
+    w: ["これをください", "Kore o kudasai", "Dieses hier, bitte"]
+  },
+  12: {
+    a: "Mary Cassatt",
+    t: "Das Bad des Kindes (The Child's Bath)",
+    y: 1893,
+    museum: "Art Institute of Chicago",
+    aspect: "portrait",
+    file: "Mary Stevenson Cassatt - The Child's Bath - Google Art Project.jpg",
+    p: "Eine Mutter hält ihr Kind behutsam auf dem Schoß und wäscht ihm die Füße in einer schlichten weißen Waschschüssel. Durch den steilen Blickwinkel von oben verschmelzen das gemusterte Kleid, der Teppich und die zarten Hauttöne zu einer innigen Einheit.",
+    f: "Mary Cassatt schuf dieses Meisterwerk, nachdem sie 1890 eine große Ausstellung japanischer Farbholzschnitte (Ukiyo-e) in Paris besucht hatte. Inspiriert von Künstlern wie Kitagawa Utamaro übernahm sie den hohen Horizont, den Verzicht auf klassische Tiefenperspektive sowie die dekorativen Musterflächen von Kimonos und Tapeten. Röntgenanalysen zeigen, dass Cassatt die Hände der Mutter mehrfach überarbeitete, um die schützende Geste so natürlich und skulptural wie möglich wirken zu lassen.",
+    j: "Bahnhöfe haben Schließfächer, falls du Gepäck loswerden willst. Größeres Gepäck lässt sich per „Takkyūbin“ von Hotel zu Hotel schicken.",
+    w: ["愛してる", "Aishiteru", "Ich liebe dich"],
+    ta: ["நான் உன்னை காதலிக்கிறேன்", "Naan unnai kadhalikkiren", "Ich liebe dich"]
+  },
+  13: {
+    a: "Joaquín Sorolla",
+    t: "Spaziergang am Meer (Paseo a orillas del mar)",
+    y: 1909,
+    museum: "Museo Sorolla, Madrid",
+    aspect: "square",
+    file: "Joaquín Sorolla - Strolling along the Seashore - Google Art Project.jpg",
+    p: "Am Strand von Valencia schreiten Sorollas Frau Clotilde und seine Tochter María in luftigen weißen Kleidern durch die warme Meeresbrise. Das Nachmittagslicht lässt die Seidenstoffe in Violett-, Gelb- und Blautönen leuchten, während im Hintergrund das tiefblaue Mittelmeer schimmert.",
+    f: "Joaquín Sorolla galt schon zu Lebzeiten als der unerreichte „Meister des Lichts“ – Claude Monet selbst soll gesagt haben, neben Sorolla wirke seine eigene Malerei fast dunkel. Sorolla arbeitete direkt am Strand auf riesigen Leinwänden, die mit schweren Seilen im Sand verankert werden mussten, damit der Wind sie nicht umwarf. Studien seiner Palette belegen, dass er bis zu vier verschiedene Weißpigmente kombinierte, um die gleißende Blendung der spanischen Sonne auf dem Stoff einzufangen.",
+    j: "In Bahnen und Bussen wird nicht telefoniert und eher leise gesprochen. Stell dein Handy auf lautlos.",
+    w: ["おはよう", "Ohayō", "Guten Morgen"]
+  },
+  14: {
+    a: "Paul Cézanne",
+    t: "Der Berg Sainte-Victoire",
+    y: 1904,
+    museum: "Philadelphia Museum of Art",
+    aspect: "wide",
+    file: "Paul Cézanne - Mont Sainte-Victoire - Google Art Project (1904).jpg",
+    p: "Über einem Mosaik aus ockerfarbenen, grünen und blauen Farbflecken erhebt sich das markante Kalksteinmassiv der Montagne Sainte-Victoire nahe Aix-en-Provence. Himmel und Erde scheinen aus denselben geometrischen Pinselstrichen gewebt zu sein.",
+    f: "Cézanne malte diesen einen Berg in seiner südfranzösischen Heimat über 60 Mal in Öl und Aquarell und verwandelte ihn in das wichtigste Laboratorium der modernen Kunst. Statt Konturen zu zeichnen, modellierte er Raum und Tiefe allein durch warme und kühle Farbmodulationen – ein Prinzip, das Pablo Picasso und Georges Braque nur wenige Jahre später direkt zum Kubismus führte. Picasso bezeichnete Cézanne daher ehrfürchtig als „den Vater von uns allen“.",
+    j: "Fast jedes Taxi hat eine automatische Hintertür. Du musst sie nicht selbst öffnen oder schließen.",
+    w: ["おやすみ", "Oyasumi", "Gute Nacht"]
+  },
+  15: {
+    a: "Claude Monet",
+    t: "Die Elster (La Pie)",
+    y: 1869,
+    museum: "Musée d'Orsay, Paris",
+    aspect: "wide",
+    file: "Claude Monet - The Magpie - 1869.jpg",
+    p: "Auf einem verschneiten Holzgatter im normannischen Étretat sitzt eine einsame schwarze Elster wie eine musikalische Note auf einer Partitur. Die tiefstehende Wintersonne taucht den Schnee in zarte Rosa- und Cremetöne, während die Schatten in leuchtendem Blau schimmern.",
+    f: "„Die Elster“ ist das größte von rund 140 Wintergemälden, die Claude Monet im Laufe seines Lebens schuf. Als er das Werk 1869 beim Pariser Salon einreichte, lehnte die Jury es ab – sie empfand die rein aus blauen und violetten Farbtönen gemalten Schatten im Schnee als unnatürlich und schockierend. Heute gilt das Bild als Meilenstein der Pleinair-Malerei, weil Monet hier erstmals wissenschaftlich präzise beobachtete, wie Schnee das blaue Himmelslicht reflektiert.",
+    j: "Die Warner Bros. Studio Tour Tokyo (in Nerima) braucht Tickets mit Zeitfenster, die man vorab online bucht. Schau rechtzeitig, ob es für eure Tage noch welche gibt.",
+    w: ["乾杯", "Kanpai", "Prost"]
+  },
+  16: {
+    a: "Raja Ravi Varma",
+    t: "Da kommt Papa (There Comes Papa)",
+    y: 1893,
+    museum: "Kowdiar Palace Collection, Thiruvananthapuram",
+    aspect: "portrait",
+    file: "Raja Ravi Varma - There Comes Papa.jpg",
+    p: "Auf der Veranda eines herrschaftlichen Hauses hält eine junge Mutter ihr kleines Kind auf dem Arm, das freudig auf einen herannahenden Besucher zeigt. Zu ihren Füßen wartet ein kleiner Hund, während sanftes tropisches Licht die Szene einhüllt.",
+    f: "Dieses Gemälde entstand 1893 auf dem Höhepunkt von Raja Ravi Varmas Schaffen und zeigt seine Tochter Mahaprabha Thampuratty mit ihrem erstgeborenen Sohn Marthanda Varma. Im selben Jahr wurden zehn seiner Gemälde auf der Weltausstellung in Chicago gezeigt, wo sie mit zwei Goldmedaillen für ihre einfühlsame Darstellung des indischen Lebens ausgezeichnet wurden. Kunsthistoriker schätzen das Werk besonders für seine psychologische Wärme, die den Übergang der indischen Malerei von der höfischen Repräsentation hin zum intimen Familienporträt markiert.",
+    j: "Morgen geht dein Flug. Schlaf heute gut, trink im Flugzeug viel Wasser und stell deine Uhr nach dem Start auf Tokyo-Zeit.",
+    w: ["赤い糸", "Akai ito", "Der rote Faden des Schicksals"]
+  },
+  17: {
+    a: "Vincent van Gogh",
+    t: "Brücke im Regen (nach Hiroshige)",
+    y: 1887,
+    museum: "Van Gogh Museum, Amsterdam",
+    aspect: "portrait",
+    file: "Vincent van Gogh - Bridge in the Rain (after Hiroshige) - Google Art Project.jpg",
+    p: "Über einen tiefgrünen Fluss spannt sich eine steile Holzbrücke, auf der Passanten mit Strohhüten und Schirmen durch dichte, schräge Regenlinien eilen. Ein dekorativer Rahmen aus japanischen Kalligrafie-Zeichen fasst die leuchtenden Farben ein.",
+    f: "Obwohl Vincent van Gogh Japan niemals selbst bereiste, besaß er über 600 japanische Farbholzschnitte und betrachtete Japan als das ideale Künstlerparadies voller Licht und Klarheit. 1887 kopierte er Utagawa Hiroshiges berühmten Holzschnitt „Plötzlicher Regenschauer über der Shin-Ōhashi-Brücke“ in Öl, übertrug die Komposition mithilfe eines Rasters und steigerte die Farben ins Leuchtende. Die Schriftzeichen am Rand übernahm er von anderen Drucken aus seiner Sammlung – sie stammen ironischerweise aus Werbung und Kurtisanen-Verzeichnissen.",
+    j: "Gegen Jetlag helfen Tageslicht, ein Spaziergang und früh ins Bett. Wenn du erst gegen 21 Uhr müde wirst, hast du es schon fast geschafft.",
+    w: ["ただいま", "Tadaima", "Ich bin da / Ich bin zurück"],
+    ta: ["சந்தோஷம்", "Santhosham", "Freude"]
+  },
+  18: {
+    a: "Kuroda Seiki",
+    t: "Am See (Lakeside / Kohan)",
+    y: 1897,
+    museum: "Tokyo National Museum (Kuroda Memorial Hall)",
+    aspect: "portrait",
+    file: "Kuroda Seiki - Lakeside.jpg",
+    p: "Am Ufer des Ashi-Sees in Hakone sitzt eine junge Frau im sommerlichen Yukata-Kimono auf einem Holzstuhl und fächelt sich sanft Luft zu. Der weiche Nebel über dem Wasser und die zarten Violett- und Blautöne verleihen der Szene eine lyrische Ruhe.",
+    f: "Kuroda Seiki gilt als „Vater der modernen westlichen Malerei (Yōga) in Japan“. Er reiste 1884 eigentlich nach Paris, um Jura zu studieren, wechselte dort aber unter dem Einfluss der französischen Freilichtmalerei ganz zur Kunst. Nach seiner Rückkehr nach Tokio gründete er die Künstlervereinigung Hakubakai und führte helle, atmosphärische Lichtfarben in die japanische Ölmalerei ein, die zuvor von dunklen Erdtönen geprägt war. Das Gemälde ist heute ein offizielles Wichtiges Kulturgut Japans.",
+    j: "Das Nationalmuseum für Westliche Kunst in Ueno hat eine große Sammlung europäischer Kunst, darunter Monet, und das Gebäude stammt von Le Corbusier (UNESCO-Welterbe).",
+    w: ["頑張って", "Ganbatte", "Du schaffst das!"]
+  },
+  19: {
+    a: "Claude Monet",
+    t: "La Japonaise (Camille Monet im japanischen Kostüm)",
+    y: 1876,
+    museum: "Museum of Fine Arts, Boston",
+    aspect: "portrait",
+    file: "Claude Monet-Madame Monet en costume japonais.jpg",
+    p: "Vor einer Wand voller bunter japanischer Fächer posiert Monets erste Frau Camille in einem prachtvoll bestickten roten Samurai-Gewand. Sie trägt eine blonde Perücke, hält einen Fächer in der Hand und blickt den Betrachter mit einem schelmischen Lächeln an.",
+    f: "Monet malte dieses über zwei Meter hohe Werk auf dem Höhepunkt des europäischen „Japonisme“-Fiebers, durchaus auch mit einer Portion Selbstironie gegenüber der damaligen Mode. Restaurierungsarbeiten im Museum of Fine Arts in Boston brachten 2014 eine Überraschung ans Licht: Durch die Entfernung vergilbter Firnisschichten kamen die ursprünglichen, strahlend leuchtenden Rottöne des Kimonos sowie eine bisher kaum sichtbare Signatur Monets in roter Farbe zum Vorschein.",
+    j: "teamLab Borderless in Azabudai Hills ist ein Museum aus Licht und Bewegung. Tickets bucht man vorab online, bequeme Schuhe sind Pflicht.",
+    w: ["すごい", "Sugoi", "Wow / Unglaublich"]
+  },
+  20: {
+    a: "Camille Pissarro",
+    t: "Raureif (Gelée blanche)",
+    y: 1873,
+    museum: "Musée d'Orsay, Paris",
+    aspect: "wide",
+    file: "Camille Pissarro - Hoar Frost - Google Art Project.jpg",
+    p: "Ein Bauer mit geschultertem Bündel stapft über ein gefrorenes, von Raureif überzogenes Feld in Pontoise. Die tiefstehende Wintersonne wirft lange, parallel verlaufende Schatten der Bäume wie blaue Bänder über die hellen Ackerfurchen.",
+    f: "Dieses Gemälde war 1874 eines der fünf Werke, die Camille Pissarro auf der legendären ersten Impressionisten-Ausstellung im Atelier des Fotografen Nadar zeigte. Ein konservativer Kritiker schrieb damals spöttisch, das Bild zeige „nichts als Palettenkratzer, die gleichmäßig auf eine schmutzige Leinwand geschmiert wurden“. Gerade diese reliefartige, pastose Farbgebung macht jedoch den Reiz des Bildes aus, da sie die kristalline Struktur des gefrorenen Bodens haptisch spürbar macht.",
+    j: "Kissaten sind traditionelle japanische Kaffeehäuser, oft mit Siphon-Kaffee und dunklem Holz. In manchen alten Kissaten darf noch geraucht werden, frag also ggf. nach einem Nichtraucherplatz.",
+    w: ["コーヒー", "Kōhī", "Kaffee"],
+    ta: ["காபி", "Kaapi", "Kaffee"]
+  },
+  21: {
+    a: "Claude Monet",
+    t: "Seerosen (Nymphéas)",
+    y: 1916,
+    museum: "Nationalmuseum für Westliche Kunst, Tokyo",
+    aspect: "square",
+    file: "Claude Monet - Water Lilies - 1916 - Google Art Project.jpg",
+    p: "Ohne Horizont und ohne festes Ufer schweben weiße und zartrosa Seerosen auf einem tiefgrünen und ultramarinblauen Wasserspiegel. In der Oberfläche spiegeln sich die unsichtbaren Trauerweiden und Wolken über dem Teich von Giverny.",
+    f: "In den letzten drei Jahrzehnten seines Lebens schuf Claude Monet rund 250 Seerosen-Gemälde in seinem Wassergarten in Giverny. Wissenschaftliche Untersuchungen seiner Spätwerke belegen, dass Monet ab 1912 an einem schweren Grauen Star (Katarakt) litt, wodurch sich seine Farbwahrnehmung ins Gelblich-Bräunliche verschob und die Pinselstriche immer freier und abstrakter wurden. Dieses spezielle Exemplar aus dem Jahr 1916 gehört zur berühmten Matsukata-Sammlung im Nationalmuseum für Westliche Kunst in Tokyo.",
+    j: "Auf der Kunstinsel Naoshima (per Fähre ab Okayama oder Takamatsu) hängen fünf monumentale Seerosen-Werke Monets im unterirdischen Chichu Art Museum – ausschließlich bei natürlichem Tageslicht.",
+    w: ["海", "Umi", "Meer"]
+  },
+  22: {
+    a: "Armand Guillaumin",
+    t: "Sonnenuntergang in Ivry (Soleil couchant à Ivry)",
+    y: 1873,
+    museum: "Musée d'Orsay, Paris",
+    aspect: "wide",
+    file: "Armand Guillaumin - Sunset at Ivry (Soleil couchant à Ivry) - Google Art Project.jpg",
+    p: "Über den Fabrikschornsteinen und Dächern des Pariser Vororts Ivry-sur-Seine verglüht der Abendhimmel in dramatischem Orange, Violett und Karminrot. Im Vordergrund treibt ein Arbeiter sein Pferdegespann den dunklen Hügel hinauf.",
+    f: "Armand Guillaumin war der engste Freund von Paul Cézanne und Camille Pissarro und nahm an sechs der acht Impressionisten-Ausstellungen teil. Da er tagsüber als Angestellter bei der Pariser Stadtverwaltung arbeiten musste, konnte er oft nur in den frühen Morgenstunden oder bei Sonnenuntergang malen – was seine Vorliebe für dramatische Dämmerungsfarben erklärt. 1891 gewann er in der französischen Staatslotterie 100.000 Francs und konnte sich endlich vollständig der Malerei widmen.",
+    j: "Im Viertel Jimbocho gibt es Dutzende Antiquariate, viele auf Kunst und Holzschnitte spezialisiert. Das Viertel ist außerdem für seine vielen traditionellen Curry-Lokale bekannt.",
+    w: ["本", "Hon", "Buch"]
+  },
+  23: {
+    a: "Pierre-Auguste Renoir",
+    t: "Die Regenschirme (Les Parapluies)",
+    y: 1881,
+    museum: "National Gallery, London",
+    aspect: "portrait",
+    file: "Pierre-Auguste Renoir - Les Parapluies - Google Art Project.jpg",
+    p: "In einer belebten Pariser Straße öffnen Passanten bei einsetzendem Regen ihre dunkelblauen Schirme, während im Vordergrund eine junge Hutmacherin mit ihrem Korb innehält. Die aufgespannten Schirme bilden ein rhythmisches Gewölbe über der Szene.",
+    f: "Röntgen- und Pigmentanalysen der National Gallery in London enthüllten die faszinierende Entstehungsgeschichte dieses Bildes: Renoir begann es um 1881 im lockeren, flirrenden Stil des Impressionismus (sichtbar an der Mutter und den beiden Mädchen rechts). Nach einer Italienreise wandte er sich jedoch einer strengeren, linearen Malweise zu und übermalte um 1885 die linke Seite samt der Hutmacherin – deshalb tragen die Figuren auf der linken und rechten Bildseite sogar Kleider aus zwei unterschiedlichen Modejahren.",
+    j: "Dosa in Tokyo: Nishi-Kasai gilt als „Little India“ der Stadt, mit vielen südindischen Lokalen. Such auf Google Maps nach „dosa“ oder ドーサ und prüf die Öffnungszeiten.",
+    w: ["いただきます", "Itadakimasu", "Guten Appetit (vor dem Essen)"]
+  },
+  24: {
+    a: "Camille Pissarro",
+    t: "Boulevard Montmartre bei Nacht",
+    y: 1897,
+    museum: "National Gallery, London",
+    aspect: "wide",
+    file: "Camille Pissarro, The Boulevard Montmartre at Night, 1897.jpg",
+    p: "Im tiefen Nachtblau schimmert der Boulevard Montmartre wie ein Fluss aus warmem Licht: Gaslaternen, erleuchtete Schaufenster und die gelb-roten Lichter der Droschken spiegeln sich auf dem feuchten Asphalt.",
+    f: "Dieses Werk ist das einzige Nachtbild innerhalb von Pissarros gesamter Montmartre-Serie und galt unter Zeitgenossen als sensationelles Experiment. Ohne vorbereitende Skizzen fing Pissarro das künstliche Gas- und elektrische Licht der modernen Großstadt mit feinen, tupfenden Pinselstrichen aus Kadmiumgelb, Zinnober und Preußischblau ein. Obwohl Pissarro das Gemälde zu Lebzeiten nicht ausstellte, gilt es heute als eines der poetischsten Nachtstücke des späten 19. Jahrhunderts.",
+    j: "In Japan ist Heiligabend ein romantischer Ausgehabend. Viele essen traditionell Kentucky Fried Chicken oder Erdbeertorte (Christmas Shortcake) – beides sollte man rechtzeitig vorbestellen.",
+    w: ["メリークリスマス", "Merī Kurisumasu", "Frohe Weihnachten"],
+    ta: ["செல்லம்", "Chellam", "Mein Schatz"]
+  },
+  31: {
+    a: "Claude Monet",
+    t: "Impression, Sonnenaufgang (Impression, soleil levant)",
+    y: 1872,
+    museum: "Musée Marmottan Monet, Paris",
+    aspect: "wide",
+    file: "Claude Monet, Impression, soleil levant.jpg",
+    p: "Durch den blaugrauen Morgennebel im Hafen von Le Havre steigt eine glühend orangefarbene Sonnenscheibe auf und zieht eine flimmernde Lichtspur über das ruhige Wasser, während Kräne und Schiffsmasten schemenhaft am Horizont aufragen.",
+    f: "Dieses Gemälde gab einer ganzen Kunstepoche ihren Namen: Als der Kritiker Louis Leroy es 1874 sah, verspottete er die Ausstellung als „Ausstellung der Impressionisten“ – ein Begriff, den die Künstler stolz übernahmen. Astronomische Berechnungen von Forschern der Texas State University anhand des Sonnenstands, der Gezeiten und der Wetterdaten von Le Havre konnten sogar das exakte Entstehungsdatum bestimmen: den 13. November 1872 um 7:35 Uhr morgens.",
+    j: "Zu Silvester (Ōmisoka) läuten buddhistische Tempel 108-mal die Glocke (Joya no Kane). Am 1. Januar besucht man einen Schrein zum ersten Gebet des Jahres (Hatsumōde).",
+    w: ["あけましておめでとうございます", "Akemashite omedetō gozaimasu", "Frohes neues Jahr"],
+    ta: ["வாழ்த்துக்கள்", "Vaazhthukkal", "Glückwünsche"]
+  }
 };
 
+/* ====== STATUS & DATUMSLOGIK ====== */
 const dbg = new URLSearchParams(location.search).get("open") === "all";
 const now = new Date();
 let opened = [];
-try { opened = JSON.parse(localStorage.getItem("adv2-open") || "[]"); } catch (e) {}
+try {
+  opened = JSON.parse(localStorage.getItem("adv-editorial-open") || "[]");
+} catch (e) {}
+
 const isOpen = d => dbg || now >= new Date(YEAR, 11, d);
 const cache = {};
 
+function tryImg(url) {
+  return new Promise(res => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => res(url);
+    img.onerror = () => res(null);
+    img.src = url;
+  });
+}
+
+/* Lädt ausschließlich das verifizierte Gemälde über Wikimedia Commons Special:FilePath */
 async function getArt(d) {
   const c = D[d];
-  if (c.img) return {src: c.img, link: c.img};
   if (cache[d]) return cache[d];
-  try {
-    const u = "https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=0&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=1100&gsrsearch=" + encodeURIComponent(c.q);
-    const r = await (await fetch(u)).json();
-    const p = Object.values(r.query.pages)[0];
-    cache[d] = {src: p.thumbnail.source, link: "https://en.wikipedia.org/wiki/" + encodeURIComponent(p.title.replace(/ /g, "_"))};
-  } catch (e) {
-    cache[d] = {src: null, link: "https://commons.wikimedia.org/w/index.php?search=" + encodeURIComponent(c.a + " " + c.t)};
+
+  const fileUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(c.file) + "?width=1100";
+  const thumbUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(c.file) + "?width=650";
+  const wikiPage = "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(c.file.replace(/ /g, "_"));
+
+  let src = await tryImg(fileUrl);
+  if (!src) src = await tryImg(thumbUrl);
+
+  return (cache[d] = { src, thumb: thumbUrl, link: wikiPage });
+}
+
+/* ====== PINTEREST-KARTEN ERZEUGEN ====== */
+const aspectClasses = {
+  portrait: "aspect-[3/4]",
+  tall: "aspect-[4/5]",
+  square: "aspect-square",
+  wide: "aspect-[4/3]"
+};
+
+const jewelThemes = [
+  "jewel-pine",
+  "jewel-ruby",
+  "jewel-sapphire",
+  "jewel-terracotta",
+  "jewel-plum"
+];
+
+function updateCounter() {
+  const count = opened.length;
+  document.getElementById("openCounter").textContent = `${count} / 25 entdeckt`;
+}
+
+function makeDoor(d, parent, isBonus = false) {
+  const c = D[d];
+  const ok = isOpen(d);
+  const wasOpened = ok && opened.includes(d);
+  const aspectClass = isBonus ? "aspect-[16/10]" : (aspectClasses[c.aspect] || "aspect-[4/3]");
+  const jewelClass = isBonus ? "jewel-sapphire" : jewelThemes[(d - 1) % jewelThemes.length];
+
+  const wrapper = document.createElement("div");
+  wrapper.className = isBonus ? "" : "pin-item";
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = [
+    "group w-full text-left rounded-2xl overflow-hidden transition-all duration-300 relative flex flex-col border",
+    ok
+      ? "bg-ivory border-gold/45 hover:border-gold shadow-editorial hover:shadow-editorialHover hover:-translate-y-1 cursor-pointer"
+      : "bg-ivory/95 border-gold/30 shadow-editorial opacity-95 cursor-not-allowed"
+  ].join(" ");
+
+  btn.setAttribute("aria-label", ok ? `Türchen ${d} öffnen: ${c.t}` : `Türchen ${d} öffnet am ${d}. Dezember`);
+
+  const dayLabel = d === 31 ? "31 · Silvester" : String(d).padStart(2, "0");
+
+  btn.innerHTML = `
+    <div class="relative w-full ${aspectClass} ${jewelClass} overflow-hidden flex items-center justify-center">
+      <!-- Feiner goldener Innenrahmen für Juwelen-Karten -->
+      <div class="absolute inset-2.5 rounded-xl border border-gold/35 pointer-events-none z-10"></div>
+
+      <!-- Gemälde-Vorschau nach dem Öffnen -->
+      <div class="thumb-slot absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105 opacity-0"></div>
+
+      <!-- Platzhalter-Ansicht vor dem Öffnen / beim Laden -->
+      <div class="placeholder-content relative z-10 flex flex-col items-center justify-center p-4 text-center transition-opacity duration-300">
+        <span class="font-serif ${isBonus ? 'text-4xl' : 'text-3xl sm:text-4xl'} font-semibold text-goldLight drop-shadow-sm">
+          ${dayLabel}
+        </span>
+        <span class="mt-1.5 text-[10px] uppercase tracking-[0.22em] font-semibold text-ivory/90">
+          ${ok ? (isBonus ? 'Jahreswechsel' : 'Kuratiertes Werk') : `Ab ${d}. Dez`}
+        </span>
+      </div>
+
+      <!-- Dezentes Eck-Badge für die Nummer -->
+      <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-wider backdrop-blur-md transition-colors ${
+        ok
+          ? 'bg-ivory/95 text-ink border border-gold/50 shadow-sm'
+          : 'bg-sapphire/85 text-goldLight border border-gold/40'
+      }">
+        ${d === 31 ? '31 · Bonus' : `No. ${String(d).padStart(2, '0')}`}
+      </span>
+
+      ${!ok ? `
+        <span class="absolute top-3 right-3 z-20 w-7 h-7 rounded-full bg-sapphire/85 border border-gold/40 flex items-center justify-center text-xs text-goldLight" title="Gesperrt bis ${d}. Dezember">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </span>
+      ` : ''}
+    </div>
+
+    <!-- Pinterest-Karten-Unterschrift -->
+    <div class="p-3.5 sm:p-4 bg-ivory border-t border-gold/25">
+      <p class="text-[10px] uppercase tracking-[0.16em] font-bold ${ok ? 'text-ruby' : 'text-sapphire/80'} truncate">
+        ${ok ? c.a : 'Verhülltes Meisterwerk'}
+      </p>
+      <h3 class="font-serif text-base sm:text-lg font-semibold leading-snug mt-0.5 ${ok ? 'text-ink group-hover:text-sageDark transition-colors' : 'text-ink/80'} line-clamp-2">
+        ${ok ? c.t : `Türchen ${d}. Dezember`}
+      </h3>
+      <div class="mt-2 flex items-center justify-between text-[11px] text-mute">
+        <span>${ok ? c.y : 'Stuttgart → Tokyo'}</span>
+        <span class="opened-tag font-semibold ${wasOpened ? 'text-sage' : 'text-terracotta'}">
+          ${ok ? (wasOpened ? 'Betrachtet ✓' : 'Öffnen →') : 'Gesperrt'}
+        </span>
+      </div>
+    </div>
+  `;
+
+  if (wasOpened) {
+    getArt(d).then(a => {
+      if (a.src) applyThumbToCard(btn, a.src);
+    });
   }
-  return cache[d];
+
+  btn.addEventListener("click", () => {
+    if (ok) {
+      show(d, btn);
+    } else {
+      btn.animate(
+        [
+          { transform: "translateX(0)" },
+          { transform: "translateX(-4px)" },
+          { transform: "translateX(4px)" },
+          { transform: "translateX(0)" }
+        ],
+        { duration: 260, easing: "ease-in-out" }
+      );
+    }
+  });
+
+  wrapper.appendChild(btn);
+  parent.appendChild(wrapper);
 }
 
-function makeDoor(d, parent) {
-  const b = document.createElement("button"), ok = isOpen(d);
-  b.className = "door" + (ok ? "" : " locked");
-  b.setAttribute("aria-label", ok ? `Türchen ${d} öffnen` : `Türchen ${d}, ab dem ${d}. Dezember`);
-  b.innerHTML = ok ? `<b>${d}</b>` : `<b>${d}</b><small>🔒</small>`;
-  if (ok && opened.includes(d)) getArt(d).then(a => { if (a.src) b.insertAdjacentHTML("afterbegin", `<span class="thumb" style="background-image:url('${a.src}')"></span>`); });
-  b.onclick = () => ok ? show(d, b) : b.animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}], {duration:260});
-  parent.appendChild(b);
+function applyThumbToCard(btn, src) {
+  const thumbSlot = btn.querySelector(".thumb-slot");
+  const placeholder = btn.querySelector(".placeholder-content");
+  const tag = btn.querySelector(".opened-tag");
+  if (thumbSlot) {
+    thumbSlot.style.backgroundImage = `url('${src}')`;
+    thumbSlot.classList.remove("opacity-0");
+    thumbSlot.classList.add("opacity-100");
+  }
+  if (placeholder) {
+    placeholder.classList.add("opacity-0");
+  }
+  if (tag) {
+    tag.textContent = "Betrachtet ✓";
+    tag.classList.remove("text-terracotta");
+    tag.classList.add("text-sage");
+  }
 }
-for (let d = 1; d <= 24; d++) makeDoor(d, document.getElementById("grid"));
-makeDoor(31, document.getElementById("bonus"));
 
-const dlg = document.getElementById("dlg"), $ = id => document.getElementById(id);
+/* Karten initialisieren */
+const gridEl = document.getElementById("grid");
+for (let d = 1; d <= 24; d++) {
+  makeDoor(d, gridEl, false);
+}
+makeDoor(31, document.getElementById("bonus"), true);
+updateCounter();
+
+/* ====== MUSEUMSKATALOG-MODAL ====== */
+const dlg = document.getElementById("dlg");
+const $ = id => document.getElementById(id);
+
 async function show(d, btn) {
   const c = D[d];
-  $("art").innerHTML = "<span style='color:#5d6685'>Das Bild wird geladen …</span>";
-  $("cap").innerHTML = `Türchen ${d}: <b>${c.a}</b>, „${c.t}“, ${c.y}<br>${c.p}`;
-  $("f").textContent = c.f; $("j").textContent = c.j;
-  $("w").innerHTML = `${c.w[0]}<span>${c.w[1]} · ${c.w[2]}</span>`;
-  dlg.showModal(); dlg.scrollTop = 0;
-  if (!opened.includes(d)) { opened.push(d); try { localStorage.setItem("adv2-open", JSON.stringify(opened)); } catch (e) {} }
-  const a = await getArt(d);
-  $("art").innerHTML = a.src
-    ? `<img src="${a.src}" alt="${c.t} von ${c.a}">`
-    : `<a href="${a.link}" target="_blank" rel="noopener">Bild konnte nicht geladen werden. Hier findest du es.</a>`;
-  if (a.src && !btn.querySelector(".thumb")) btn.insertAdjacentHTML("afterbegin", `<span class="thumb" style="background-image:url('${a.src}')"></span>`);
-}
-$("x").onclick = () => dlg.close();
-dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 
-const dec = now.getFullYear() === YEAR && now.getMonth() === 11 ? now.getDate() : (now.getFullYear() > YEAR ? 31 : 0);
-$("plane").style.left = Math.min(100, dec / 17 * 100) + "%";
-$("foot").textContent = dbg ? "Testmodus: alle Türchen offen." : "Gesperrte Türchen öffnen sich am jeweiligen Datum.";
+  $("dlgDoorBadge").textContent = d === 31 ? "Silvester-Edition · 31. Dez" : `Türchen ${String(d).padStart(2, "0")} · Dezember`;
+  $("dlgYearBadge").textContent = c.y;
+  $("dlgMuseum").textContent = c.museum;
+  $("dlgArtist").textContent = c.a;
+  $("dlgTitle").textContent = c.t;
+  $("dlgSummary").textContent = c.p;
+  $("dlgFact").textContent = c.f;
+  $("dlgJapan").textContent = c.j;
+
+  $("dlgWordJp").innerHTML = `
+    <div class="flex items-baseline justify-between gap-2 flex-wrap">
+      <span class="font-jp text-2xl sm:text-[1.7rem] font-bold text-ink tracking-tight">${c.w[0]}</span>
+      <span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-0.5 rounded-full bg-sapphire text-ivory font-semibold">Japanisch</span>
+    </div>
+    <p class="text-sm font-semibold text-sapphire mt-1">${c.w[1]}</p>
+    <p class="text-xs text-mute mt-0.5">${c.w[2]}</p>
+  `;
+
+  if (c.ta) {
+    $("dlgWordTa").classList.remove("hidden");
+    $("dlgWordHeader").textContent = "Wörter des Tages";
+    $("dlgWordTa").innerHTML = `
+      <div class="flex items-baseline justify-between gap-2 flex-wrap">
+        <span class="font-tamil text-xl sm:text-2xl font-semibold text-ink">${c.ta[0]}</span>
+        <span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-0.5 rounded-full bg-ruby text-ivory font-semibold">Tamil</span>
+      </div>
+      <p class="text-sm font-semibold text-ruby mt-1">${c.ta[1]}</p>
+      <p class="text-xs text-mute mt-0.5">${c.ta[2]}</p>
+    `;
+  } else {
+    $("dlgWordTa").classList.add("hidden");
+    $("dlgWordHeader").textContent = "Wort des Tages";
+  }
+
+  $("art").innerHTML = `
+    <div class="flex flex-col items-center justify-center py-12 text-ivory/85 text-xs tracking-wider uppercase">
+      <div class="w-6 h-6 border-2 border-goldLight border-t-transparent rounded-full animate-spin mb-3"></div>
+      Gemälde wird aus dem Archiv geladen …
+    </div>
+  `;
+
+  dlg.showModal();
+  const scrollBox = dlg.querySelector(".catalog-scroll");
+  if (scrollBox) scrollBox.scrollTop = 0;
+
+  if (!opened.includes(d)) {
+    opened.push(d);
+    try {
+      localStorage.setItem("adv-editorial-open", JSON.stringify(opened));
+    } catch (e) {}
+    updateCounter();
+  }
+
+  const a = await getArt(d);
+  $("dlgWikiLink").href = a.link;
+
+  if (a.src) {
+    $("art").innerHTML = `
+      <figure class="w-full flex flex-col items-center">
+        <div class="p-2.5 sm:p-3.5 bg-ivory rounded-xl shadow-2xl border-2 border-gold">
+          <img src="${a.src}" alt="${c.t} von ${c.a}" class="max-h-[46vh] w-auto max-w-full rounded-lg object-contain block">
+        </div>
+      </figure>
+    `;
+    applyThumbToCard(btn, a.src);
+  } else {
+    $("art").innerHTML = `
+      <div class="text-center p-6 bg-ivory rounded-2xl border border-sand">
+        <p class="text-sm text-mute mb-2">Das Gemälde konnte direkt nicht eingebettet werden.</p>
+        <a href="${a.link}" target="_blank" rel="noopener" class="inline-block text-xs uppercase tracking-widest font-semibold text-terracotta underline underline-offset-4">
+          Auf Wikimedia Commons ansehen ↗
+        </a>
+      </div>
+    `;
+  }
+}
+
+$("closeBtn").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => {
+  if (e.target === dlg) dlg.close();
+});
+
+/* ====== FLUGROUTE STR -> TYO ====== */
+const decDay =
+  now.getFullYear() === YEAR && now.getMonth() === 11
+    ? now.getDate()
+    : now.getFullYear() > YEAR
+      ? 31
+      : 0;
+
+const pct = Math.min(100, Math.max(0, (decDay / 17) * 100));
+$("plane").style.left = pct + "%";
+$("routeFill").style.width = pct + "%";
+
+if (decDay >= 17) {
+  $("routeStatus").textContent = "Angekommen in Tokyo · Live";
+} else if (decDay > 0) {
+  $("routeStatus").textContent = `Tag ${decDay} · Noch ${17 - decDay} Tage bis TYO`;
+} else {
+  $("routeStatus").textContent = "Abflug 17. Dezember";
+}
+
+$("foot").textContent = dbg
+  ? "Kurator-Vorschau aktiv (?open=all): Alle 25 Türchen sind freigeschaltet."
+  : "Jedes Türchen öffnet sich automatisch am jeweiligen Tag im Dezember 2026.";
+
+/* ====== WEISSER SCHNEE ÜBER DEN GESAMTEN SCREEN ====== */
+(function initSnow() {
+  const cv = document.getElementById("snow");
+  if (!cv) return;
+  const ctx = cv.getContext("2d");
+  let W, H;
+  const flakes = [];
+  const FLAKE_COUNT = 75;
+
+  function resize() {
+    W = cv.width = window.innerWidth;
+    H = cv.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  for (let i = 0; i < FLAKE_COUNT; i++) {
+    const depth = Math.random(); // 0 = fern & fein, 1 = nah & größer
+    flakes.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 1.4 + depth * 3.4,
+      vy: 0.45 + depth * 1.15,
+      vxDrift: 0.25 + depth * 0.55,
+      phase: Math.random() * Math.PI * 2,
+      phaseSpeed: 0.008 + Math.random() * 0.015,
+      alpha: 0.55 + depth * 0.4
+    });
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, W, H);
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      f.y += f.vy;
+      f.phase += f.phaseSpeed;
+      f.x += Math.sin(f.phase) * f.vxDrift + 0.15; // sanfte Winterbrise
+
+      if (f.y > H + 10) {
+        f.y = -10;
+        f.x = Math.random() * W;
+      }
+      if (f.x > W + 10) f.x = -10;
+      if (f.x < -10) f.x = W + 10;
+
+      // Sanfter weißer Schein für Tiefenschärfe
+      const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 1.8);
+      grad.addColorStop(0, `rgba(255, 255, 255, ${f.alpha.toFixed(2)})`);
+      grad.addColorStop(0.55, `rgba(255, 255, 255, ${(f.alpha * 0.75).toFixed(2)})`);
+      grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r * 1.8, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
 </script>
 </body>
 </html>
